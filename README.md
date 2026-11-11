@@ -35,7 +35,10 @@ Ensure that Docker is properly installed locally. Otherwise check: [instructions
 > If you wish to remove the system from your computer, simply drag the main `gcl_personnel` directory folder into your **Trash / Recycle Bin** and empty it. Because all caches and engines are stored directly inside this folder, 100% of all dependencies are wiped instantly from your computer without leaving single file fragments behind.
 
 Currently all information is hosted in excel files in teams groups
-
+## Project Tree
+- [documentation](./documentation/): To find all the codes and logs related to the general GCL project
+- [web reservation for external users](./sharepoint_reservation_app/): the template to for building the external reservation website
+- 
 ## General information
 - profiles
     - Main staff
