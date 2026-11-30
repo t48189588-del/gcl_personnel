@@ -18,6 +18,8 @@ A single screen web app for managing all Global Communication Lounge (GCL) staff
 Main page: https://t48189588-del.github.io/gcl_personnel/
 <br>
 Reservation: https://t48189588-del.github.io/gcl_personnel/reservation/
+<br>
+Documentation (animated): https://t48189588-del.github.io/gcl_personnel/documentation/
 > [!Note]
 > The website are for testing purposes only. The information presented is presented only as an auxiliary for testing and interactivity, submission is not enabled either.
 
