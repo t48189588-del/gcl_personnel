@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow 01: Reservations | 予約管理ワークフロー</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a class="home-link" href="index.html">
+        ← Home <span class="jp-inline">/ ホームへ戻る</span>
+      </a>
+      <div class="brand-block">
+        <span class="brand-en">WORKFLOW PRESENTATION</span>
+        <span class="brand-jp">業務ワークフロー・プレゼンテーション</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="workflow-badge">WORKFLOW 01 / 03</span>
+      <span class="workflow-badge-sub">Reservations / 予約管理</span>
+    </div>
+  </header>
+
+  <main class="presentation-shell" id="presentationShell">
+    <div class="presentation-meta">
+      <span class="workflow-pill">01 — Reservations / 予約管理</span>
+      <div class="meta-counters">
+        <span class="slide-counter" id="counterTop">Scene 1 / 8 | シーン 1 / 8</span>
+        <span class="countdown-pill" id="countdownPill" aria-live="polite">
+          <span id="countdownDisplay">Ready — 5.6s / 待機中</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <div class="slide-timer-track" aria-hidden="true">
+        <div class="slide-timer-fill" id="slideTimerBar"></div>
+      </div>
+    </div>
+
+    <nav class="scene-dots" id="sceneDots" aria-label="Scene Navigation / シーン選択"></nav>
+
+    <div class="stage-container">
+
+      <!-- SCENE 1: Reservation Submission -->
+      <section class="scene active" data-dot-label="Submit / 申請">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>1. Reservation Submission</h1>
+            <p class="title-jp">1. 予約申請</p>
+            <p class="scene-subtitle">
+              The visitor initiates a GCL consultation reservation via the public website form.
+              <span class="jp">利用者が公開ウェブサイトの申請フォームからGCLへの予約手続きを開始します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Public Portal / 公開ポータル</span>
+            <span class="jp">gcl-personnel-kohl.vercel.app</span>
+          </div>
+        </div>
+
+        <div class="card role-user reveal reveal-1">
+          <span class="role-chip chip-blue">Visitor Action / 利用者操作</span>
+          <h2 class="bi-title">
+            User submits reservation
+            <span class="bi-title-jp">利用者が予約を申請</span>
+          </h2>
+          <p class="bi-text">
+            Kyutech students or external visitors select an available 30-minute window.
+            <span class="bi-text-jp">九州工業大学の学生や外部利用者が、空き状況から30分枠を選択して申請します。</span>
+          </p>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Form Input / フォーム入力</span>
+        </div>
+
+        <div class="card role-user reveal reveal-3">
+          <span class="role-chip chip-blue">Website Form / ウェブサイトの申請フォーム</span>
+          <div class="grid-4">
+            <div class="mini-item">
+              <strong>Desired Date &amp; Time</strong>
+              <span>希望日時</span>
+            </div>
+            <div class="mini-item">
+              <strong>Nationality</strong>
+              <span>国籍</span>
+            </div>
+            <div class="mini-item">
+              <strong>Tasks Required</strong>
+              <span>希望する対応内容</span>
+            </div>
+            <div class="mini-item">
+              <strong>Maximum 30 minutes</strong>
+              <span>最大30分</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: Request Review -->
+      <section class="scene" data-dot-label="Review / 確認">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>2. Request Review</h1>
+            <p class="title-jp">2. 申請内容の確認</p>
+            <p class="scene-subtitle">
+              Main staff receives the submitted request and inspects details in Power Apps.
+              <span class="jp">メインスタッフが予約申請を受信し、Power Appsで詳細内容を確認します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Main Staff / メインスタッフ</span>
+            <span class="jp">Power Apps 管理画面</span>
+          </div>
+        </div>
+
+        <div class="card role-staff reveal reveal-1">
+          <span class="role-chip chip-purple">Main Staff / メインスタッフ</span>
+          <h2 class="bi-title">
+            Main Staff receives request
+            <span class="bi-title-jp">メインスタッフが申請を受信</span>
+          </h2>
+          <p class="bi-text">
+            Incoming reservation records are stored and surfaced for administrative verification.
+            <span class="bi-text-jp">申請データがシステムに登録され、確認待ちステータスとして表示されます。</span>
+          </p>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Open Admin Screen / 管理画面を開く</span>
+        </div>
+
+        <div class="card role-user reveal reveal-3">
+          <span class="role-chip chip-blue">Power Apps Interface / Power Apps操作</span>
+          <h2 class="bi-title">
+            Review through Power Apps
+            <span class="bi-title-jp">Power Appsで申請内容を確認</span>
+          </h2>
+          <p class="bi-text">
+            Verify the requested date and time, visitor nationality, language preference, and required tasks against available student staff.
+            <span class="bi-text-jp">希望日時、国籍、希望言語、対応内容を確認し、対応可能な学生スタッフのシフトと照合します。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 3: Approval Decision -->
+      <section class="scene" data-dot-label="Decision / 承認判断">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>3. Approval Decision</h1>
+            <p class="title-jp">3. 承認判断</p>
+            <p class="scene-subtitle">
+              Main staff decides whether to approve or reject the reservation request.
+              <span class="jp">メインスタッフが予約申請を承認するか却下するかを判断します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Decision Point / 判断ポイント</span>
+            <span class="jp">承認・却下</span>
+          </div>
+        </div>
+
+        <div class="decision-box reveal reveal-1">
+          <span class="role-chip chip-purple">Main Staff Decision / メインスタッフ判断</span>
+          <h2 class="bi-title">
+            Approve Reservation?
+            <span class="bi-title-jp">予約を承認しますか？</span>
+          </h2>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Branch Outcome / 分岐結果</span>
+        </div>
+
+        <div class="branch-grid reveal reveal-3">
+          <div class="branch-card branch-yes">
+            <span class="role-chip chip-green">YES / はい</span>
+            <h3 class="bi-title">
+              Approve Reservation
+              <span class="bi-title-jp">予約を承認</span>
+            </h3>
+            <p class="bi-text">
+              Assign student staff and trigger confirmation notifications.
+              <span class="bi-text-jp">担当の学生スタッフを割り当て、確認通知処理へ進みます。</span>
+            </p>
+          </div>
+
+          <div class="branch-card branch-no">
+            <span class="role-chip chip-red">NO / いいえ</span>
+            <h3 class="bi-title">
+              Reject Reservation
+              <span class="bi-title-jp">予約を却下</span>
+            </h3>
+            <p class="bi-text">
+              Reservation is declined. End of workflow.
+              <span class="bi-text-jp">予約を却下し、ワークフローを終了します（終了）。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: Notifications & Staff Confirmation -->
+      <section class="scene" data-dot-label="Notify / 通知">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>4. Notifications &amp; Staff Confirmation</h1>
+            <p class="title-jp">4. 承認通知と確認</p>
+            <p class="scene-subtitle">
+              Once approved, confirmation reaches the visitor and student staff through three channels.
+              <span class="jp">予約承認後、利用者および学生スタッフへ3つのルートで通知・確認が行われます。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Approved / 承認済み</span>
+            <span class="jp">並列通知アクション</span>
+          </div>
+        </div>
+
+        <div class="card role-approved reveal reveal-1">
+          <span class="role-chip chip-green">Reservation Approved / 予約承認</span>
+          <h2 class="bi-title">
+            Parallel Notification Actions
+            <span class="bi-title-jp">承認に伴う通知・共有処理</span>
+          </h2>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">3 Simultaneous Actions / 3つの同時処理</span>
+        </div>
+
+        <div class="grid-3 reveal reveal-3">
+          <div class="card role-approved">
+            <span class="role-chip chip-green">01. Email / メール</span>
+            <h3 class="bi-title">
+              Email sent to User
+              <span class="bi-title-jp">利用者に確認メールを送信</span>
+            </h3>
+            <p class="bi-text">
+              Automated confirmation details sent to the requester.
+              <span class="bi-text-jp">申請者に予約確定メールを自動送信します。</span>
+            </p>
+          </div>
+
+          <div class="card role-staff">
+            <span class="role-chip chip-purple">02. Verbal / 口頭連絡</span>
+            <h3 class="bi-title">
+              Verbal staff notification
+              <span class="bi-title-jp">スタッフへ口頭で通知</span>
+            </h3>
+            <p class="bi-text">
+              Main staff verbally notifies assigned student staff.
+              <span class="bi-text-jp">メインスタッフが担当学生スタッフへ口頭で連絡します。</span>
+            </p>
+          </div>
+
+          <div class="card role-user">
+            <span class="role-chip chip-blue">03. Device / 個人端末</span>
+            <h3 class="bi-title">
+              Student Staff views approved reservation
+              <span class="bi-title-jp">学生スタッフが承認済み予約を確認</span>
+            </h3>
+            <p class="bi-text">
+              Checked via Power Apps on Personal Device.
+              <span class="bi-text-jp">学生スタッフが個人端末のPower Appsで詳細を確認します。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: Scheduled Date & Time -->
+      <section class="scene" data-dot-label="Wait / 待機">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>5. Scheduled Date &amp; Time</h1>
+            <p class="title-jp">5. 予約日時の確認</p>
+            <p class="scene-subtitle">
+              All participants wait until the confirmed appointment date and time arrive.
+              <span class="jp">確定した予約日時になるまで待機し、開始時刻を迎えたら面談へ進みます。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Schedule Gate / 時間判定</span>
+            <span class="jp">予約日時チェック</span>
+          </div>
+        </div>
+
+        <div class="decision-box reveal reveal-1">
+          <span class="role-chip chip-green">Schedule Check / 日時確認</span>
+          <h2 class="bi-title">
+            Scheduled Date &amp; Time?
+            <span class="bi-title-jp">予約日時になりましたか？</span>
+          </h2>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Status Check / 状態分岐</span>
+        </div>
+
+        <div class="branch-grid reveal reveal-3">
+          <div class="branch-card">
+            <span class="role-chip chip-orange">Not Yet / まだ</span>
+            <h3 class="bi-title">
+              Wait for Scheduled Appointment
+              <span class="bi-title-jp">予約日時まで待機</span>
+            </h3>
+            <p class="bi-text">
+              Reminder emails are sent 1 day prior; staff prepares based on requested tasks.
+              <span class="bi-text-jp">前日にリマインダー通知が行われ、スタッフは対応内容を事前準備します。</span>
+            </p>
+          </div>
+
+          <div class="branch-card branch-yes">
+            <span class="role-chip chip-green">Yes / はい</span>
+            <h3 class="bi-title">
+              Proceed to Meeting
+              <span class="bi-title-jp">面談を開始</span>
+            </h3>
+            <p class="bi-text">
+              Both user and assigned student staff join the 30-minute session.
+              <span class="bi-text-jp">利用者と担当学生スタッフが30分間の面談を開始します。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: Meeting with User -->
+      <section class="scene" data-dot-label="Meeting / 面談">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>6. Meeting with User</h1>
+            <p class="title-jp">6. 利用者との面談</p>
+            <p class="scene-subtitle">
+              The student staff conducts the requested support session using the chosen method.
+              <span class="jp">学生スタッフが指定された対応方法で利用者との面談を実施します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Max 30 Minutes / 最大30分</span>
+            <span class="jp">対面 または Teams</span>
+          </div>
+        </div>
+
+        <div class="card role-user reveal reveal-1">
+          <span class="role-chip chip-blue">Active Session / 面談実施</span>
+          <h2 class="bi-title">
+            User meets Student Staff
+            <span class="bi-title-jp">利用者と学生スタッフが面談</span>
+          </h2>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Meeting Method / 対応方法</span>
+        </div>
+
+        <div class="branch-grid reveal reveal-3">
+          <div class="branch-card branch-option">
+            <span class="role-chip chip-blue">Method A / 方法 A</span>
+            <h3 class="bi-title">
+              In Person
+              <span class="bi-title-jp">対面（GCLラウンジ）</span>
+            </h3>
+            <p class="bi-text">
+              Face-to-face support conducted inside the GCL lounge.
+              <span class="bi-text-jp">GCLラウンジにて対面で会話練習や課題サポートを実施します。</span>
+            </p>
+          </div>
+
+          <div class="branch-card branch-option">
+            <span class="role-chip chip-blue">Method B / 方法 B</span>
+            <h3 class="bi-title">
+              Microsoft Teams
+              <span class="bi-title-jp">Teams（オンライン）</span>
+            </h3>
+            <p class="bi-text">
+              Online consultation hosted via Microsoft Teams meeting link.
+              <span class="bi-text-jp">Microsoft Teamsのオンライン会議リンクを使用して実施します。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 7: Reservation Completed & Feedback Request -->
+      <section class="scene" data-dot-label="Complete / 完了">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>7. Reservation Completed &amp; Feedback Request</h1>
+            <p class="title-jp">7. 予約対応完了とアンケート依頼</p>
+            <p class="scene-subtitle">
+              Upon completing the session, main staff initiates the post-meeting feedback request.
+              <span class="jp">予約対応が終了すると、メインスタッフが利用者に満足度アンケートを依頼します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Post-Session / 対応終了後</span>
+            <span class="jp">ステータス：完了</span>
+          </div>
+        </div>
+
+        <div class="card role-approved reveal reveal-1">
+          <span class="role-chip chip-green">Session Finished / 対応終了</span>
+          <h2 class="bi-title">
+            Reservation Completed
+            <span class="bi-title-jp">予約対応終了</span>
+          </h2>
+          <p class="bi-text">
+            The reservation record status updates to completed (完了) in the operational log.
+            <span class="bi-text-jp">予約管理テーブルのステータスが「完了」に更新されます。</span>
+          </p>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Follow-up / フォローアップ</span>
+        </div>
+
+        <div class="card role-staff reveal reveal-3">
+          <span class="role-chip chip-purple">Main Staff Action / メインスタッフ操作</span>
+          <h2 class="bi-title">
+            Main Staff requests feedback
+            <span class="bi-title-jp">メインスタッフがアンケートを依頼</span>
+          </h2>
+          <p class="bi-text">
+            A satisfaction survey link is sent to the visitor after completion.
+            <span class="bi-text-jp">対応完了後、利用者へアンケート回答依頼が送信されます。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 8: Feedback & Finalization -->
+      <section class="scene" data-dot-label="Feedback / 回答">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>8. Feedback &amp; Workflow Finalization</h1>
+            <p class="title-jp">8. アンケート回答・ワークフロー完了</p>
+            <p class="scene-subtitle">
+              The visitor submits feedback via Google Form, completing the reservation lifecycle.
+              <span class="jp">利用者がGoogleフォームでアンケートに回答し、予約管理ワークフローがすべて完了します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Final Step / 最終ステップ</span>
+            <span class="jp">フィードバック記録</span>
+          </div>
+        </div>
+
+        <div class="card role-user reveal reveal-1">
+          <span class="role-chip chip-blue">Visitor Feedback / 利用者フィードバック</span>
+          <h2 class="bi-title">
+            Custom Google Form
+            <span class="bi-title-jp">Googleフォームで回答</span>
+          </h2>
+          <p class="bi-text">
+            User submits satisfaction feedback and comments to help improve GCL support.
+            <span class="bi-text-jp">利用者が満足度や感想を送信し、今後のGCL運営品質の向上に活用します。</span>
+          </p>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Process Closed / プロセス完了</span>
+        </div>
+
+        <div class="card role-approved reveal reveal-3" style="text-align: center;">
+          <span class="role-chip chip-green">✓ Completed / 完了</span>
+          <h2 class="bi-title">
+            Workflow Completed
+            <span class="bi-title-jp">ワークフロー完了</span>
+          </h2>
+          <p class="bi-text">
+            All reservation steps are finished and recorded. Thank you!
+            <span class="bi-text-jp">予約受付から面談・アンケート記録までの全工程が完了しました。</span>
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Reusable Controls Panel -->
+    <section class="controls-panel" aria-label="Presentation Controls / プレゼンテーション操作">
+      <div class="controls-row">
+        <button type="button" class="ctrl-btn" id="restartBtn">
+          <span class="btn-en">↺ Restart</span>
+          <span class="btn-jp">最初から</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="prevBtn">
+          <span class="btn-en">← Previous</span>
+          <span class="btn-jp">戻る</span>
+        </button>
+        <button type="button" class="ctrl-btn play-btn" id="playBtn">
+          <span class="btn-en">▶ Play</span>
+          <span class="btn-jp">再生</span>
+        </button>
+        <button type="button" class="ctrl-btn primary" id="nextBtn">
+          <span class="btn-en">Next →</span>
+          <span class="btn-jp">次へ</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="fullscreenBtn">
+          <span class="btn-en">⛶ Fullscreen</span>
+          <span class="btn-jp">全画面</span>
+        </button>
+      </div>
+
+      <div class="controls-status">
+        <span id="counterBottom">Scene 1 of 8 / 全8シーン</span>
+        <div class="shortcut-hints">
+          <span><span class="kbd">Space</span> Play/Pause (再生/停止)</span>
+          <span><span class="kbd">←</span><span class="kbd">→</span> Prev/Next (戻る/次へ)</span>
+          <span><span class="kbd">Home</span> Restart (最初から)</span>
+          <span><span class="kbd">F</span> Fullscreen (全画面)</span>
+          <span><span class="kbd">Esc</span> Exit (終了)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    WORKFLOW 01 — RESERVATION MANAGEMENT / 業務フロー 01 — 予約管理<br>
+    Global Communication Lounge (GCL) / グローバル・コミュニケーション・ラウンジ
+  </footer>
+
+  <script src="presentation.js"></script>
+</body>
+</html>

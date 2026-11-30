@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow 03: Working Reports | 勤務報告管理ワークフロー</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a class="home-link" href="index.html">
+        ← Home <span class="jp-inline">/ ホームへ戻る</span>
+      </a>
+      <div class="brand-block">
+        <span class="brand-en">WORKFLOW PRESENTATION</span>
+        <span class="brand-jp">業務ワークフロー・プレゼンテーション</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="workflow-badge">WORKFLOW 03 / 03</span>
+      <span class="workflow-badge-sub">Working Reports / 勤務報告管理</span>
+    </div>
+  </header>
+
+  <main class="presentation-shell" id="presentationShell">
+    <div class="presentation-meta">
+      <span class="workflow-pill">03 — Working Reports / 勤務報告管理</span>
+      <div class="meta-counters">
+        <span class="slide-counter" id="counterTop">Scene 1 / 6 | シーン 1 / 6</span>
+        <span class="countdown-pill" id="countdownPill" aria-live="polite">
+          <span id="countdownDisplay">Ready — 7.5s / 待機中</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <div class="slide-timer-track" aria-hidden="true">
+        <div class="slide-timer-fill" id="slideTimerBar"></div>
+      </div>
+    </div>
+
+    <nav class="scene-dots" id="sceneDots" aria-label="Scene Navigation / シーン選択"></nav>
+
+    <div class="stage-container">
+
+      <!-- SCENE 1: Automatic Working Report Generation -->
+      <section class="scene active" data-dot-label="Auto Generate / 自動生成">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>1. Automatic Working Report Generation</h1>
+            <p class="title-jp">1. 勤務報告の自動生成</p>
+            <p class="scene-subtitle">
+              Power Automate automatically generates working report records from approved schedules—completely independent of student staff actions.
+              <span class="jp">Power Automateが承認済みの勤務スケジュールをもとに勤務報告レコードを自動生成します（学生スタッフの操作は不要です）。</span>
+            </p>
+          </div>
+          <div class="timing-badge automation-badge">
+            <span>🕒 Mon–Fri at 20:00</span>
+            <span class="jp">実行日時：毎週月曜日〜金曜日 20:00</span>
+          </div>
+        </div>
+
+        <div class="background-zone reveal reveal-1">
+          <div class="background-zone-header">
+            ⚙ AUTOMATED PROCESS (POWER AUTOMATE) / 自動処理（学生スタッフ操作不要）
+          </div>
+
+          <div class="flow-horizontal reveal reveal-2">
+            <div class="card role-data flow-node">
+              <span class="role-chip chip-orange">Source Excel Table / 参照元テーブル</span>
+              <h2 class="bi-title">
+                Reads workingSchedule
+                <span class="bi-title-jp">workingScheduleテーブルを自動読み取り</span>
+              </h2>
+              <p class="bi-text">
+                Power Automate automatically reads the workingSchedule table and checks the status of each record.
+                <span class="bi-text-jp">Power AutomateがworkingScheduleテーブルを自動的に読み取り、各勤務スケジュールのステータスを確認します。</span>
+              </p>
+              <span class="db-tag">Table / テーブル：workingSchedule</span>
+            </div>
+
+            <div class="flow-arrow-right" aria-hidden="true">→</div>
+
+            <div class="decision-box flow-node" style="margin: 0; text-align: left;">
+              <span class="role-chip chip-red">Eligibility Filter / 抽出条件</span>
+              <h2 class="bi-title">
+                status = "approved"?
+                <span class="bi-title-jp">ステータスは承認済み？</span>
+              </h2>
+              <p class="bi-text">
+                <strong>ONLY</strong> records where <code>status = "approved"</code> generate working reports.
+                <span class="bi-text-jp"><code>status = "approved"</code> のレコード<strong>のみ</strong>を対象として勤務報告を生成します。</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="branch-grid reveal reveal-3" style="margin-top: 14px;">
+            <div class="branch-card branch-no">
+              <span class="role-chip chip-red">NO / いいえ（未承認・対象外）</span>
+              <h3 class="bi-title">
+                Skip record
+                <span class="bi-title-jp">対象外（スキップ）</span>
+              </h3>
+              <p class="bi-text">
+                Unapproved availability or non-approved records do not create a working report.
+                <span class="bi-text-jp">承認済み以外の勤務スケジュールからは勤務報告レコードは生成されません。</span>
+              </p>
+            </div>
+
+            <div class="branch-card branch-yes">
+              <span class="role-chip chip-green">YES / はい（status = "approved"）</span>
+              <h3 class="bi-title">
+                Generate Working Report → workingReports
+                <span class="bi-title-jp">勤務報告を生成 → Excelテーブル workingReports へ保存</span>
+              </h3>
+              <p class="bi-text">
+                For each eligible record, Power Automate creates a new working report record in Excel table <code>workingReports</code>.
+                <span class="bi-text-jp">対象レコードごとに新しい勤務報告レコードを生成し、Excelテーブル <code>workingReports</code> に保存します。</span>
+              </p>
+              <span class="db-tag">Destination / 保存先：workingReports</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: Student Report Completion -->
+      <section class="scene" data-dot-label="Complete / 入力提出">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>2. Student Report Completion</h1>
+            <p class="title-jp">2. 学生スタッフによる勤務報告の入力</p>
+            <p class="scene-subtitle">
+              Student staff accesses pre-generated working reports in Power Apps at any time to complete descriptions and update times.
+              <span class="jp">学生スタッフはいつでもPower Appsから自動生成済みの勤務報告を確認・編集し、業務内容と勤務時間を入力・更新します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Student Staff / 学生スタッフ</span>
+            <span class="jp">Power Apps（いつでも編集可能）</span>
+          </div>
+        </div>
+
+        <div class="card role-data reveal reveal-1" style="padding: 12px 18px; margin-bottom: 14px;">
+          <span class="bi-text">
+            <strong>Pre-Generated Record Exists:</strong> The <code>workingReports</code> row already exists before the student opens Power Apps to complete it.
+            <span class="bi-text-jp"><strong>事前生成済みレコード：</strong>学生スタッフが入力を行う時点で、Power Automateにより生成された勤務報告レコードがすでに存在しています。</span>
+          </span>
+        </div>
+
+        <div class="grid-2 reveal reveal-2">
+          <!-- A. Work Description -->
+          <div class="card role-user">
+            <span class="role-chip chip-blue">A. Work Description / 業務内容</span>
+            <h2 class="bi-title">
+              6 Preset Placeholders or Manual Input
+              <span class="bi-title-jp">6種類の業務内容（仮プリセット）または自由記述</span>
+            </h2>
+            <p class="bi-text">
+              Choose from six preset options (placeholder wording) or select <strong>Others</strong> for manual entry.
+              <span class="bi-text-jp">あらかじめ設定された6種類の選択肢（仮表記）から選ぶか、「その他」を選んで自由記述できます。</span>
+            </p>
+
+            <div class="preset-grid">
+              <div class="preset-item">
+                <strong>1. Talk with visitors</strong>
+                <span>来室者対応（仮プレースホルダー）</span>
+              </div>
+              <div class="preset-item">
+                <strong>2. English conversation</strong>
+                <span>英会話対応（仮プレースホルダー）</span>
+              </div>
+              <div class="preset-item">
+                <strong>3. Staff meetings [note taker, meeting coordinator, attendance]</strong>
+                <span>スタッフ会議［書記・進行・出席］（仮）</span>
+              </div>
+              <div class="preset-item">
+                <strong>4. Assignments</strong>
+                <span>課題・業務サポート（仮プレースホルダー）</span>
+              </div>
+              <div class="preset-item">
+                <strong>5. Event assistance [place event name]</strong>
+                <span>イベント補助［イベント名を入力］（仮）</span>
+              </div>
+              <div class="preset-item preset-others">
+                <strong>6. Others → Manual Description</strong>
+                <span>その他 → 自由記述（独自入力）</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- B. Working Time & C. Submission -->
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div class="card role-user">
+              <span class="role-chip chip-blue">B. Working Time / 勤務時間（編集可能）</span>
+              <h2 class="bi-title">
+                Editable Started &amp; Ended Time
+                <span class="bi-title-jp">勤務開始時刻・勤務終了時刻の変更</span>
+              </h2>
+              <p class="bi-text">
+                Students can modify both time fields directly in Power Apps:
+                <span class="bi-text-jp">学生スタッフは以下の時刻項目をPower Apps上で変更できます：</span>
+              </p>
+              <div class="grid-2" style="margin-top: 8px;">
+                <div>
+                  <strong style="font-size: 12.5px;">Started Time / 勤務開始時刻</strong>
+                  <div class="time-input-mock">
+                    <span>HH : MM</span>
+                    <span class="edit-hint">Editable / 編集可</span>
+                  </div>
+                </div>
+                <div>
+                  <strong style="font-size: 12.5px;">Ended Time / 勤務終了時刻</strong>
+                  <div class="time-input-mock">
+                    <span>HH : MM</span>
+                    <span class="edit-hint">Editable / 編集可</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card role-approved">
+              <span class="role-chip chip-green">C. Report Submission / 勤務報告の提出</span>
+              <h3 class="bi-title">
+                Complete &amp; Update in Power Apps
+                <span class="bi-title-jp">Power Appsで業務内容と勤務時間を入力・更新</span>
+              </h3>
+              <p class="bi-text">
+                Updated description and working time values are saved back to <code>workingReports</code>.
+                <span class="bi-text-jp">入力・更新した業務内容と勤務時間が勤務報告レコードに反映されます。</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: Automatic Reminder -->
+      <section class="scene" data-dot-label="Reminder / 自動通知">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>3. Automatic Reminder</h1>
+            <p class="title-jp">3. 自動リマインダー</p>
+            <p class="scene-subtitle">
+              An independent scheduled automation checks for missing work descriptions and emails the corresponding students.
+              <span class="jp">毎週定時に稼働する独立した自動処理として、業務内容が未入力の勤務報告を確認し、対象学生へメール通知します。</span>
+            </p>
+          </div>
+          <div class="timing-badge automation-badge">
+            <span>🕒 Every Wednesday at 10:00</span>
+            <span class="jp">毎週水曜日 10:00</span>
+          </div>
+        </div>
+
+        <div class="background-zone reveal reveal-1">
+          <div class="background-zone-header">
+            ⚙ INDEPENDENT SCHEDULED AUTOMATION (POWER AUTOMATE) / 独立した定期自動処理
+          </div>
+
+          <div class="flow-horizontal reveal reveal-2">
+            <div class="card role-auto flow-node">
+              <span class="role-chip chip-auto">1. Weekly Check / 週次チェック</span>
+              <h2 class="bi-title">
+                Checks workingReports Records
+                <span class="bi-title-jp">勤務報告レコードを確認</span>
+              </h2>
+              <p class="bi-text">
+                Power Automate checks working report records every Wednesday at 10:00.
+                <span class="bi-text-jp">Power Automateが毎週水曜日10:00に勤務報告レコードを自動確認します。</span>
+              </p>
+            </div>
+
+            <div class="flow-arrow-right" aria-hidden="true">→</div>
+
+            <div class="card role-warning flow-node">
+              <span class="role-chip chip-red">2. Missing Description Only / 業務内容のみ判定</span>
+              <h2 class="bi-title">
+                Missing Work Description?
+                <span class="bi-title-jp">業務内容が未入力？</span>
+              </h2>
+              <p class="bi-text">
+                Identifies reports specifically where <strong>description information</strong> has not been completed.
+                <span class="bi-text-jp"><strong>業務内容</strong>が未入力の勤務報告レコードを特定します。</span>
+              </p>
+            </div>
+
+            <div class="flow-arrow-right" aria-hidden="true">→</div>
+
+            <div class="card role-user flow-node">
+              <span class="role-chip chip-blue">3. Email to Student / メール送信</span>
+              <h2 class="bi-title">
+                ✉ Reminder Email Sent
+                <span class="bi-title-jp">登録済みメールアドレスへ送信</span>
+              </h2>
+              <p class="bi-text">
+                Sent to the student's registered email address asking them to complete the missing work description.
+                <span class="bi-text-jp">対象学生の登録済みメールアドレスに、未入力の業務内容を記入するようリマインダーを送信します。</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="card role-auto reveal reveal-3" style="margin-top: 14px; padding: 12px 18px;">
+            <span class="bi-text">
+              <strong>Scope Note:</strong> This automated reminder specifically targets <strong>missing work description information</strong>.
+              <span class="bi-text-jp"><strong>対象範囲：</strong>この自動リマインダーは「業務内容」の未入力に対する通知です。</span>
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: Main Staff Review and Approval -->
+      <section class="scene" data-dot-label="Review / 確認承認">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>4. Main Staff Review and Approval</h1>
+            <p class="title-jp">4. メインスタッフによる確認・承認</p>
+            <p class="scene-subtitle">
+              Main Staff opens Power Apps at any time to verify descriptions and working times, then approves or rejects each report.
+              <span class="jp">メインスタッフはいつでもPower Appsで提出された勤務報告の業務内容と開始・終了時刻を確認し、承認または却下を判断します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Main Staff / メインスタッフ</span>
+            <span class="jp">Power Apps（随時確認）</span>
+          </div>
+        </div>
+
+        <div class="card role-staff reveal reveal-1">
+          <span class="role-chip chip-purple">Main Staff Review in Power Apps / メインスタッフ確認</span>
+          <h2 class="bi-title">
+            Review Registered Working Reports
+            <span class="bi-title-jp">登録された勤務報告の確認</span>
+          </h2>
+          <div class="grid-3" style="margin-top: 10px;">
+            <div class="mini-item">
+              <strong>1. Open Power Apps</strong>
+              <span>Power Appsを開く</span>
+            </div>
+            <div class="mini-item">
+              <strong>2. Check Work Description</strong>
+              <span>学生の業務内容を確認</span>
+            </div>
+            <div class="mini-item">
+              <strong>3. Check Started &amp; Ended Time</strong>
+              <span>勤務開始・終了時刻を確認</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="decision-box reveal reveal-2" style="margin-top: 14px;">
+          <span class="role-chip chip-purple">Decision Point / 判断</span>
+          <h2 class="bi-title">
+            Approve?
+            <span class="bi-title-jp">承認する？</span>
+          </h2>
+        </div>
+
+        <div class="branch-grid reveal reveal-3">
+          <div class="branch-card branch-yes">
+            <span class="role-chip chip-green">YES / はい（承認の場合）</span>
+            <h3 class="bi-title">
+              Approve Working Report
+              <span class="bi-title-jp">勤務報告を承認</span>
+            </h3>
+            <p class="bi-text">
+              Update approval status and trigger backup to SharePoint and GCL Data.
+              <span class="bi-text-jp">承認ステータスを更新し、SharePointとGCL Dataへの自動バックアップを実行します。</span>
+            </p>
+          </div>
+
+          <div class="branch-card branch-no">
+            <span class="role-chip chip-red">NO / いいえ（却下の場合）</span>
+            <h3 class="bi-title">
+              Reject Working Report
+              <span class="bi-title-jp">勤務報告を却下</span>
+            </h3>
+            <p class="bi-text">
+              Return the report for correction. Student staff can revise the information through Power Apps.
+              <span class="bi-text-jp">修正のために差し戻します。学生スタッフはPower Appsから情報を再編集できます。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: Automatic Approval Backup -->
+      <section class="scene" data-dot-label="Backup / 承認保存">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>5. Automatic Approval Backup</h1>
+            <p class="title-jp">5. 承認済み勤務報告の自動バックアップ</p>
+            <p class="scene-subtitle">
+              Triggered automatically every time an individual working report is approved by Main Staff.
+              <span class="jp">メインスタッフが個別の勤務報告を承認するたびに自動実行され、2つの保存先へ同時にバックアップされます。</span>
+            </p>
+          </div>
+          <div class="timing-badge automation-badge">
+            <span>⚡ On Each Approval</span>
+            <span class="jp">実行タイミング：承認されるたび</span>
+          </div>
+        </div>
+
+        <div class="card role-approved reveal reveal-1">
+          <span class="role-chip chip-green">Trigger Event / 承認トリガー</span>
+          <h2 class="bi-title">
+            Working Report Approved by Main Staff → Power Automate Triggers Backup
+            <span class="bi-title-jp">メインスタッフが勤務報告を承認 → Power Automateがバックアップ処理を実行</span>
+          </h2>
+          <p class="bi-text">
+            Runs immediately per approved working report (distinct from the daily 20:00 schedule backup).
+            <span class="bi-text-jp">勤務報告が1件承認されるごとに即時実行されます（勤務スケジュール管理の毎日20:00バックアップとは別の処理です）。</span>
+          </p>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Simultaneous Dual Destinations / 2か所へ同時保存</span>
+        </div>
+
+        <div class="grid-2 reveal reveal-3">
+          <div class="card role-user">
+            <span class="role-chip chip-blue">Destination A / 保存先 A</span>
+            <h3 class="bi-title">
+              SharePoint
+              <span class="bi-title-jp">SharePointに保存</span>
+            </h3>
+            <p class="bi-text">
+              The approved working report record is saved directly to SharePoint.
+              <span class="bi-text-jp">承認済みの勤務報告レコードをSharePointへ保存します。</span>
+            </p>
+            <span class="db-tag" style="border-color: var(--blue-border); color: var(--blue);">Target / 保存先：SharePoint</span>
+          </div>
+
+          <div class="card role-data">
+            <span class="role-chip chip-orange">Destination B / 保存先 B</span>
+            <h3 class="bi-title">
+              GCL Data (Long-Term Excel Workbook)
+              <span class="bi-title-jp">長期保存用Excelブック「GCL Data」に保存</span>
+            </h3>
+            <p class="bi-text">
+              The same approved working report is saved to the long-term Excel workbook <strong>GCL Data</strong>.
+              <span class="bi-text-jp">同じ承認済み勤務報告を長期保存用Excelブック「GCL Data」に保存します。</span>
+            </p>
+            <span class="db-tag">Workbook / ブック名：GCL Data</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 6: Official Working Report Generation -->
+      <section class="scene" data-dot-label="Official / 公式帳票">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>6. Official Working Report Generation</h1>
+            <p class="title-jp">6. 公式勤務報告書の作成</p>
+            <p class="scene-subtitle">
+              Twice a month, Main Staff initiates Power Automate to build the Official Working Report Excel file from approved records only.
+              <span class="jp">月2回、メインスタッフが作成を開始すると、Power Automateが承認済みレコードのみを取得して公式勤務報告書（Excel）を作成します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>📅 Twice a Month (Mid-Month &amp; Month-End)</span>
+            <span class="jp">月2回（主に月の中旬・月末）</span>
+          </div>
+        </div>
+
+        <div class="flow-horizontal reveal reveal-1">
+          <div class="card role-staff flow-node">
+            <span class="role-chip chip-purple">1. Initiate / 作成開始</span>
+            <h2 class="bi-title">
+              Main Staff Initiates Process
+              <span class="bi-title-jp">メインスタッフが報告書の作成を開始</span>
+            </h2>
+            <div class="calendar-pill" style="margin-top: 8px;">
+              📅 Mid-Month &amp; Month-End / 月の中旬・月末
+            </div>
+          </div>
+
+          <div class="flow-arrow-right" aria-hidden="true">→</div>
+
+          <div class="card role-approved flow-node">
+            <span class="role-chip chip-green">2. Approved Only / 承認済み限定</span>
+            <h2 class="bi-title">
+              Retrieves Approved Records Only
+              <span class="bi-title-jp">承認済み勤務報告レコードのみ取得</span>
+            </h2>
+            <p class="bi-text">
+              Power Automate filters and collects <strong>only approved</strong> working report records.
+              <span class="bi-text-jp">Power Automateが<strong>承認済み</strong>の勤務報告レコードのみを取得します。</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Build Excel Output / 公式Excelファイル生成</span>
+        </div>
+
+        <div class="card role-data reveal reveal-3" style="text-align: center;">
+          <span class="role-chip chip-orange">3. Official Output &amp; Submission / 公式出力・提出</span>
+          <h2 class="bi-title">
+            Official Working Report (Excel)
+            <span class="bi-title-jp">公式勤務報告書（Excelファイル）</span>
+          </h2>
+          <p class="bi-text">
+            Power Automate builds the Official Working Report Excel file, ready to be used for official submission.
+            <span class="bi-text-jp">Power Automateが公式勤務報告書（Excel）を作成し、正式な報告用として提出されます。</span>
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Reusable Controls Panel -->
+    <section class="controls-panel" aria-label="Presentation Controls / プレゼンテーション操作">
+      <div class="controls-row">
+        <button type="button" class="ctrl-btn" id="restartBtn">
+          <span class="btn-en">↺ Restart</span>
+          <span class="btn-jp">最初から</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="prevBtn">
+          <span class="btn-en">← Previous</span>
+          <span class="btn-jp">前へ</span>
+        </button>
+        <button type="button" class="ctrl-btn play-btn" id="playBtn">
+          <span class="btn-en">▶ Play</span>
+          <span class="btn-jp">再生</span>
+        </button>
+        <button type="button" class="ctrl-btn primary" id="nextBtn">
+          <span class="btn-en">Next →</span>
+          <span class="btn-jp">次へ</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="fullscreenBtn">
+          <span class="btn-en">⛶ Fullscreen</span>
+          <span class="btn-jp">全画面表示</span>
+        </button>
+      </div>
+
+      <div class="controls-status">
+        <span id="counterBottom">Scene 1 of 6 / 全6シーン</span>
+        <div class="shortcut-hints">
+          <span><span class="kbd">Space</span> Play/Pause (再生/一時停止)</span>
+          <span><span class="kbd">←</span><span class="kbd">→</span> Prev/Next (前へ/次へ)</span>
+          <span><span class="kbd">Home</span> Restart (最初から)</span>
+          <span><span class="kbd">F</span> Fullscreen (全画面表示)</span>
+          <span><span class="kbd">Esc</span> Exit (終了)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    WORKFLOW 03 — WORKING REPORTS MANAGEMENT / 業務フロー 03 — 勤務報告管理<br>
+    Global Communication Lounge (GCL) / グローバル・コミュニケーション・ラウンジ
+  </footer>
+
+  <script src="presentation.js"></script>
+</body>
+</html>
