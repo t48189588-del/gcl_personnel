@@ -305,11 +305,11 @@ function main(
     console.log(`Sheet "${sheetName}" was not found.`);
     return;
   }
-  sheet.getRange("S2").setValue(inputJson);
+  sheet.getRange("AS3").setValue(inputJson); // copy raw json for comparison
 
   // Read day numbers from column A (rows 8 through 38)
-  const dayRange = sheet.getRange("A8:A38");
-  sheet.getRange("C8:O38").setValue("");
+  const dayRange = sheet.getRange("A10:A40");
+  sheet.getRange("D10:AO40").setValue("");
   const dayValues: string[][] = dayRange.getTexts();
 
   // Helper function to extract "HH:mm" from ISO time strings
@@ -343,19 +343,19 @@ function main(
       const cellValue = String(dayValues[i][0] || "").trim();
       const cellDayNum = parseInt(cellValue, 10);
       if (cellDayNum === targetDay) {
-        targetRowIndex = 8 + i;
+        targetRowIndex = 10 + i;
         break;
       }
     }
 
     // Write or append values into the matched row if found
     if (targetRowIndex !== -1) {
-      const rowCellC = sheet.getRange(`C${targetRowIndex}`);
-      const rowCellD = sheet.getRange(`D${targetRowIndex}`);
-      const rowCellE = sheet.getRange(`E${targetRowIndex}`);
-      const rowCellF = sheet.getRange(`F${targetRowIndex}`);
-      const rowCellG = sheet.getRange(`G${targetRowIndex}`);
-      const rowCellL = sheet.getRange(`L${targetRowIndex}`);
+      const rowCellC = sheet.getRange(`D${targetRowIndex}`);
+      const rowCellD = sheet.getRange(`F${targetRowIndex}`);
+      const rowCellE = sheet.getRange(`H${targetRowIndex}`);
+      const rowCellF = sheet.getRange(`K${targetRowIndex}`);
+      const rowCellG = sheet.getRange(`N${targetRowIndex}`);
+      const rowCellL = sheet.getRange(`W${targetRowIndex}`);
 
       // Ensure time columns are treated as Text so Excel doesn't convert them to decimals
       rowCellC.setNumberFormat("@");
@@ -378,6 +378,6 @@ function main(
       rowCellL.setValue(appendWithNewline(getCellText(rowCellL), item.description || ""));
     }
   }
-  sheet.getRange("G8:G39").setNumberFormatLocal("#,##0.00");
+  sheet.getRange("N10:N40").setNumberFormatLocal("#,##0.00");
 }
 ```
