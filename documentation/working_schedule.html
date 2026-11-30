@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workflow 02: Working Schedules | 勤務スケジュール管理ワークフロー</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <a class="home-link" href="index.html">
+        ← Home <span class="jp-inline">/ ホームへ戻る</span>
+      </a>
+      <div class="brand-block">
+        <span class="brand-en">WORKFLOW PRESENTATION</span>
+        <span class="brand-jp">業務ワークフロー・プレゼンテーション</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <span class="workflow-badge">WORKFLOW 02 / 03</span>
+      <span class="workflow-badge-sub">Working Schedules / 勤務スケジュール管理</span>
+    </div>
+  </header>
+
+  <main class="presentation-shell" id="presentationShell">
+    <div class="presentation-meta">
+      <span class="workflow-pill">02 — Working Schedules / 勤務スケジュール管理</span>
+      <div class="meta-counters">
+        <span class="slide-counter" id="counterTop">Scene 1 / 6 | シーン 1 / 6</span>
+        <span class="countdown-pill" id="countdownPill" aria-live="polite">
+          <span id="countdownDisplay">Ready — 7.5s / 待機中</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="progress-wrapper">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+      <div class="slide-timer-track" aria-hidden="true">
+        <div class="slide-timer-fill" id="slideTimerBar"></div>
+      </div>
+    </div>
+
+    <nav class="scene-dots" id="sceneDots" aria-label="Scene Navigation / シーン選択"></nav>
+
+    <div class="stage-container">
+
+      <!-- SCENE 1: Monthly Availability Request -->
+      <section class="scene active" data-dot-label="Request / 依頼">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>1. Monthly Availability Request</h1>
+            <p class="title-jp">1. 月間勤務可能日程の依頼</p>
+            <p class="scene-subtitle">
+              Main staff initiates next month's shift planning by requesting availability from student staff.
+              <span class="jp">メインスタッフが翌月のシフト作成に向け、学生スタッフへ勤務可能日程の提出を依頼します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>20th–25th of each month</span>
+            <span class="jp">毎月20日〜25日</span>
+          </div>
+        </div>
+
+        <div class="card role-staff reveal reveal-1">
+          <span class="role-chip chip-purple">Main Staff / メインスタッフ</span>
+          <h2 class="bi-title">
+            Sends an email or Microsoft Teams message requesting next month's availability
+            <span class="bi-title-jp">メールまたはMicrosoft Teamsで翌月の勤務可能日程の提出を依頼</span>
+          </h2>
+          <p class="bi-text">
+            Reminds all Japanese and international student assistants of the submission window and deadline.
+            <span class="bi-text-jp">日本人学生スタッフおよび留学生スタッフ全員に、提出期間と締切日を通知します。</span>
+          </p>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Notification Channels / 連絡手段</span>
+        </div>
+
+        <div class="grid-2 reveal reveal-3">
+          <div class="card role-staff">
+            <span class="role-chip chip-purple">Channel 01 / 手段 01</span>
+            <h3 class="bi-title">
+              Email Notice
+              <span class="bi-title-jp">メールでの通知</span>
+            </h3>
+            <p class="bi-text">
+              Formal request with schedule deadline sent to staff email addresses.
+              <span class="bi-text-jp">提出期限を記載した正式な案内メールをスタッフへ送信します。</span>
+            </p>
+          </div>
+
+          <div class="card role-staff">
+            <span class="role-chip chip-purple">Channel 02 / 手段 02</span>
+            <h3 class="bi-title">
+              Microsoft Teams Message
+              <span class="bi-title-jp">Microsoft Teamsメッセージ</span>
+            </h3>
+            <p class="bi-text">
+              Team-wide reminder posted in the GCL Microsoft Teams channel.
+              <span class="bi-text-jp">GCLのTeamsチャネルに一斉リマインドメッセージを投稿します。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: Availability Submission -->
+      <section class="scene" data-dot-label="Submit / 提出">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>2. Availability Submission</h1>
+            <p class="title-jp">2. 勤務可能日程の提出</p>
+            <p class="scene-subtitle">
+              Student staff enters their complete next-month availability in Power Apps, saved directly to Excel.
+              <span class="jp">学生スタッフがPower Appsから翌月の勤務可能日程をすべて提出し、当月のExcelブックへ保存します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>20th–25th Window / 提出期間</span>
+            <span class="jp">学生スタッフ入力</span>
+          </div>
+        </div>
+
+        <div class="card role-user reveal reveal-1">
+          <span class="role-chip chip-blue">Student Staff / 学生スタッフ</span>
+          <h2 class="bi-title">
+            Opens Power Apps &amp; submits complete next-month availability schedule
+            <span class="bi-title-jp">Power Appsを開き、翌月の勤務可能日程をすべて提出</span>
+          </h2>
+          <div class="grid-2" style="margin-top: 12px;">
+            <div class="mini-item">
+              <strong>1. Open Power Apps</strong>
+              <span>Power Appsを開く</span>
+            </div>
+            <div class="mini-item">
+              <strong>2. Submit Full Next-Month Availability</strong>
+              <span>翌月の勤務可能日程をすべて提出</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Data Storage / データ保存先</span>
+        </div>
+
+        <div class="card role-data reveal reveal-3">
+          <span class="role-chip chip-orange">Data Storage / データ保存先</span>
+          <h2 class="bi-title">
+            Current Month Excel Workbook
+            <span class="bi-title-jp">当月のExcelブックに保存</span>
+          </h2>
+          <p class="bi-text">
+            All submitted availability time slots and location preferences (In-Person / Teams / Both) are recorded.
+            <span class="bi-text-jp">提出されたすべての勤務可能時間帯および勤務形態（対面・Teams・両方）が保存されます。</span>
+          </p>
+          <span class="db-tag">Table / テーブル名：availabiliityschedules</span>
+        </div>
+      </section>
+
+      <!-- SCENE 3: Workload Balancing -->
+      <section class="scene" data-dot-label="Balance / 調整">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>3. Workload Balancing</h1>
+            <p class="title-jp">3. 勤務負荷の調整</p>
+            <p class="scene-subtitle">
+              Main staff reviews submitted schedules and balances shifts while enforcing legal hour limits.
+              <span class="jp">メインスタッフが提出済み日程を確認し、労働時間制限を遵守しながら勤務負荷を調整します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>25th–30th of each month</span>
+            <span class="jp">毎月25日〜30日</span>
+          </div>
+        </div>
+
+        <div class="card role-staff reveal reveal-1">
+          <span class="role-chip chip-purple">Main Staff / メインスタッフ</span>
+          <h2 class="bi-title">
+            Opens Power Apps, reviews all submitted availability, and balances workload
+            <span class="bi-title-jp">Power Appsで勤務可能日程を確認し、日本人学生スタッフと留学生スタッフの勤務負荷を調整</span>
+          </h2>
+        </div>
+
+        <div class="critical-warning reveal reveal-2" role="alert">
+          <p class="critical-warning-title">
+            <span>⚠ CRITICAL RESTRICTION / 重要制限事項：</span>
+            <span>MAXIMUM 25 HOURS / 月間最大25時間</span>
+          </p>
+          <p class="critical-warning-rule">
+            International student staff cannot work more than 25 hours per month. Exactly 25 hours is permitted. More than 25 hours is prohibited.
+            <br>
+            留学生スタッフの月間勤務時間は25時間を超えてはならない。25時間ちょうどは可能。25時間を超える勤務は禁止。
+          </p>
+        </div>
+
+        <div class="decision-box decision-critical reveal reveal-3">
+          <span class="role-chip chip-red">Validation Gate / 上限チェック</span>
+          <h3 class="bi-title">
+            International Staff Total ≤ 25 Hours / Month?
+            <span class="bi-title-jp">留学生スタッフの月間勤務時間は25時間以内ですか？</span>
+          </h3>
+        </div>
+
+        <div class="branch-grid reveal reveal-4">
+          <div class="branch-card branch-no">
+            <span class="role-chip chip-red">NO (&gt; 25 Hours) / いいえ（25時間超過）</span>
+            <h3 class="bi-title">
+              ↺ Revise Invalid Schedule Before Finalization
+              <span class="bi-title-jp">確定前に勤務スケジュールを再調整</span>
+            </h3>
+            <p class="bi-text">
+              Reallocate shifts until every international student staff member is at or below 25.0 hours.
+              <span class="bi-text-jp">すべての留学生スタッフが月25時間以内になるまでシフトを再配分します。</span>
+            </p>
+          </div>
+
+          <div class="branch-card branch-yes">
+            <span class="role-chip chip-green">YES (≤ 25 Hours) / はい（25時間以内）</span>
+            <h3 class="bi-title">
+              ✓ Validated — Ready for Finalization
+              <span class="bi-title-jp">規定遵守確認済み — シフト確定へ進む</span>
+            </h3>
+            <p class="bi-text">
+              25.0 hours or less verified; proceed to save finalized schedule.
+              <span class="bi-text-jp">25時間ちょうど以下が確認され、シフト確定・保存処理へ進みます。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: Schedule Finalization -->
+      <section class="scene" data-dot-label="Finalize / 確定">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>4. Schedule Finalization &amp; Notification</h1>
+            <p class="title-jp">4. シフト確定・通知</p>
+            <p class="scene-subtitle">
+              Main staff locks in the balanced schedule, updates Excel, and notifies all staff on Teams.
+              <span class="jp">メインスタッフが調整済みシフトを確定してExcelブックを更新・保存し、Teamsチャットで通知します。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>By End of Month / 月末確定</span>
+            <span class="jp">承認・確定処理</span>
+          </div>
+        </div>
+
+        <div class="card role-approved reveal reveal-1">
+          <span class="role-chip chip-green">Main Staff Action / メインスタッフ確定処理</span>
+          <h2 class="bi-title">
+            Finalizes the balanced schedule
+            <span class="bi-title-jp">調整済みシフトを確定</span>
+          </h2>
+          <p class="bi-text">
+            Approved shifts are locked for next month's operations and reservation availability.
+            <span class="bi-text-jp">翌月の稼働シフトおよび予約受付枠として確定・ロックされます。</span>
+          </p>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Save &amp; Announce / 保存と通知</span>
+        </div>
+
+        <div class="grid-2 reveal reveal-3">
+          <div class="card role-data">
+            <span class="role-chip chip-orange">Excel Update / Excel更新・保存</span>
+            <h3 class="bi-title">
+              Updates and saves current month's Excel workbook
+              <span class="bi-title-jp">当月のExcelブックを更新・保存</span>
+            </h3>
+            <span class="db-tag">Table / テーブル名：workingSchedule</span>
+          </div>
+
+          <div class="card role-staff">
+            <span class="role-chip chip-purple">Teams Notification / Teams通知</span>
+            <h3 class="bi-title">
+              Sends Microsoft Teams chat notification
+              <span class="bi-title-jp">Teamsチャットで翌月の確定シフトを通知</span>
+            </h3>
+            <p class="bi-text">
+              Announces that the finalized next-month schedule is now published.
+              <span class="bi-text-jp">翌月の確定シフトが公開されたことをスタッフ全員へ通知します。</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 5: Schedule Viewing -->
+      <section class="scene" data-dot-label="View / 確認">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>5. Schedule Viewing &amp; Optional Export</h1>
+            <p class="title-jp">5. 勤務スケジュールの確認</p>
+            <p class="scene-subtitle">
+              Student staff views the finalized next-month schedule in Power Apps and may export it to Outlook.
+              <span class="jp">学生スタッフがPower Appsで翌月全体の確定勤務予定を確認し、任意で個人Outlookへエクスポートできます。</span>
+            </p>
+          </div>
+          <div class="timing-badge">
+            <span>Student Staff / 学生スタッフ</span>
+            <span class="jp">月間シフト確認</span>
+          </div>
+        </div>
+
+        <div class="card role-user reveal reveal-1">
+          <span class="role-chip chip-blue">Required Viewing / 必須確認</span>
+          <h2 class="bi-title">
+            Student Staff uses Power Apps to view complete next-month schedule
+            <span class="bi-title-jp">Power Appsで翌月全体の勤務予定を確認</span>
+          </h2>
+          <p class="bi-text">
+            Displays all approved dates, shift start/end times, and assigned work locations (GCL / Teams).
+            <span class="bi-text-jp">承認された勤務日、開始・終了時刻、勤務場所（GCL対面 / Teams）を一覧で確認します。</span>
+          </p>
+        </div>
+
+        <div class="flow-arrow reveal reveal-2" aria-hidden="true">
+          <span class="arrow-glyph">↓</span>
+          <span class="arrow-label">Optional Action / 任意操作</span>
+        </div>
+
+        <div class="card role-user reveal reveal-3" style="border-style: dashed; border-left-style: solid;">
+          <span class="role-chip chip-optional">OPTIONAL / 任意</span>
+          <h2 class="bi-title">
+            Export schedule to personal Outlook calendar
+            <span class="bi-title-jp">任意で個人のOutlookカレンダーにエクスポート</span>
+          </h2>
+          <p class="bi-text">
+            Each student staff member may optionally generate an ICS calendar export to sync shifts with their personal Outlook calendar. Not mandatory for workflow completion.
+            <span class="bi-text-jp">希望する学生スタッフは、個人のOutlookカレンダーにシフトを同期・登録できます（任意操作であり、必須ではありません）。</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- SCENE 6: Daily Automated Backup (Independent Background Process) -->
+      <section class="scene" data-dot-label="Backup / 自動保存">
+        <div class="scene-header">
+          <div class="scene-title-group">
+            <h1>6. Daily Automated Backup</h1>
+            <p class="title-jp">6. 日次自動バックアップ</p>
+            <p class="scene-subtitle">
+              An independent scheduled automation that archives each day's working schedule to two storage targets.
+              <span class="jp">月次シフト作成フローとは独立して稼働する、平日定時の自動バックアップ処理です。</span>
+            </p>
+          </div>
+          <div class="timing-badge automation-badge">
+            <span>Mon–Fri at 20:00 (Daily)</span>
+            <span class="jp">毎週月曜日〜金曜日 20:00実行</span>
+          </div>
+        </div>
+
+        <div class="background-zone reveal reveal-1">
+          <div class="background-zone-header">
+            ⚙ INDEPENDENT BACKGROUND PROCESS / 独立したバックグラウンド自動処理
+          </div>
+
+          <div class="card role-auto reveal reveal-2">
+            <span class="role-chip chip-auto">Recurrence Trigger / 定時トリガー</span>
+            <h2 class="bi-title">
+              Retrieve today's working schedule &amp; back up automatically
+              <span class="bi-title-jp">当日の勤務スケジュールを取得し、自動的にバックアップを実行</span>
+            </h2>
+            <p class="bi-text">
+              Runs automatically Monday to Friday at 20:00 — requires zero manual intervention from staff.
+              <span class="bi-text-jp">毎週月曜日から金曜日まで20:00に自動実行され、スタッフによる手動操作は不要です。</span>
+            </p>
+          </div>
+
+          <div class="flow-arrow reveal reveal-3" aria-hidden="true">
+            <span class="arrow-glyph">↓</span>
+            <span class="arrow-label">Dual Backup Destinations / 二重保存先</span>
+          </div>
+
+          <div class="grid-2 reveal reveal-4">
+            <div class="card role-data">
+              <span class="role-chip chip-orange">Destination A / 保存先 A</span>
+              <h3 class="bi-title">
+                Long-term Excel Workbook
+                <span class="bi-title-jp">長期保存用Excelブック</span>
+              </h3>
+              <p class="bi-text">
+                Appends daily working schedule records for long-term archival.
+                <span class="bi-text-jp">長期保管用のマスターブックへ当日の勤務記録を追記保存します。</span>
+              </p>
+              <span class="db-tag">Name / ブック名：GCL data</span>
+            </div>
+
+            <div class="card role-data">
+              <span class="role-chip chip-orange">Destination B / 保存先 B</span>
+              <h3 class="bi-title">
+                SharePoint List
+                <span class="bi-title-jp">SharePointリスト</span>
+              </h3>
+              <p class="bi-text">
+                Syncs daily schedule records into the structured cloud SharePoint List.
+                <span class="bi-text-jp">クラウド上のSharePointリストへ当日の勤務データを同期保存します。</span>
+              </p>
+              <span class="db-tag">Target / 保存先：SharePoint List</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Reusable Controls Panel -->
+    <section class="controls-panel" aria-label="Presentation Controls / プレゼンテーション操作">
+      <div class="controls-row">
+        <button type="button" class="ctrl-btn" id="restartBtn">
+          <span class="btn-en">↺ Restart</span>
+          <span class="btn-jp">最初から</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="prevBtn">
+          <span class="btn-en">← Previous</span>
+          <span class="btn-jp">戻る</span>
+        </button>
+        <button type="button" class="ctrl-btn play-btn" id="playBtn">
+          <span class="btn-en">▶ Play</span>
+          <span class="btn-jp">再生</span>
+        </button>
+        <button type="button" class="ctrl-btn primary" id="nextBtn">
+          <span class="btn-en">Next →</span>
+          <span class="btn-jp">次へ</span>
+        </button>
+        <button type="button" class="ctrl-btn" id="fullscreenBtn">
+          <span class="btn-en">⛶ Fullscreen</span>
+          <span class="btn-jp">全画面</span>
+        </button>
+      </div>
+
+      <div class="controls-status">
+        <span id="counterBottom">Scene 1 of 6 / 全6シーン</span>
+        <div class="shortcut-hints">
+          <span><span class="kbd">Space</span> Play/Pause (再生/停止)</span>
+          <span><span class="kbd">←</span><span class="kbd">→</span> Prev/Next (戻る/次へ)</span>
+          <span><span class="kbd">Home</span> Restart (最初から)</span>
+          <span><span class="kbd">F</span> Fullscreen (全画面)</span>
+          <span><span class="kbd">Esc</span> Exit (終了)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    WORKFLOW 02 — WORKING SCHEDULES MANAGEMENT / 業務フロー 02 — 勤務スケジュール管理<br>
+    Global Communication Lounge (GCL) / グローバル・コミュニケーション・ラウンジ
+  </footer>
+
+  <script src="presentation.js"></script>
+</body>
+</html>
