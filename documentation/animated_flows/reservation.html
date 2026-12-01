@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workflow 01: Reservations | 予約管理ワークフロー</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
   <header class="site-header">
@@ -56,7 +58,7 @@
             <p class="title-jp">1. 予約申請</p>
             <p class="scene-subtitle">
               The visitor initiates a GCL consultation reservation via the public website form.
-              <span class="jp">利用者が公開ウェブサイトの申請フォームからGCLへの予約手続きを開始します。</span>
+              <span class="jp">利用者が予約用WebサイトからGCLの会話予約を行います。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -113,7 +115,7 @@
             <p class="title-jp">2. 申請内容の確認</p>
             <p class="scene-subtitle">
               Main staff receives the submitted request and inspects details in Power Apps.
-              <span class="jp">メインスタッフが予約申請を受信し、Power Appsで詳細内容を確認します。</span>
+              <span class="jp">メインスタッフが予約申請を受け取り、Power Appsで詳細を確認します。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -126,11 +128,11 @@
           <span class="role-chip chip-purple">Main Staff / メインスタッフ</span>
           <h2 class="bi-title">
             Main Staff receives request
-            <span class="bi-title-jp">メインスタッフが申請を受信</span>
+            <span class="bi-title-jp">メインスタッフが申請を受け取る</span>
           </h2>
           <p class="bi-text">
             Incoming reservation records are stored and surfaced for administrative verification.
-            <span class="bi-text-jp">申請データがシステムに登録され、確認待ちステータスとして表示されます。</span>
+            <span class="bi-text-jp">申請データがシステムに登録され、「確認待ち」として表示されます。</span>
           </p>
         </div>
 
@@ -146,7 +148,8 @@
             <span class="bi-title-jp">Power Appsで申請内容を確認</span>
           </h2>
           <p class="bi-text">
-            Verify the requested date and time, visitor nationality, language preference, and required tasks against available student staff.
+            Verify the requested date and time, visitor nationality, language preference, and required tasks against
+            available student staff.
             <span class="bi-text-jp">希望日時、国籍、希望言語、対応内容を確認し、対応可能な学生スタッフのシフトと照合します。</span>
           </p>
         </div>
@@ -191,7 +194,7 @@
             </h3>
             <p class="bi-text">
               Assign student staff and trigger confirmation notifications.
-              <span class="bi-text-jp">担当の学生スタッフを割り当て、確認通知処理へ進みます。</span>
+              <span class="bi-text-jp">担当の学生スタッフを割り当て、通知処理へ進みます。</span>
             </p>
           </div>
 
@@ -203,7 +206,7 @@
             </h3>
             <p class="bi-text">
               Reservation is declined. End of workflow.
-              <span class="bi-text-jp">予約を却下し、ワークフローを終了します（終了）。</span>
+              <span class="bi-text-jp">予約を却下し、ワークフローを終了します。</span>
             </p>
           </div>
         </div>
@@ -286,7 +289,7 @@
             <p class="title-jp">5. 予約日時の確認</p>
             <p class="scene-subtitle">
               All participants wait until the confirmed appointment date and time arrive.
-              <span class="jp">確定した予約日時になるまで待機し、開始時刻を迎えたら面談へ進みます。</span>
+              <span class="jp">予約時刻になったら予約セッションを開始します。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -317,7 +320,7 @@
             </h3>
             <p class="bi-text">
               Reminder emails are sent 1 day prior; staff prepares based on requested tasks.
-              <span class="bi-text-jp">前日にリマインダー通知が行われ、スタッフは対応内容を事前準備します。</span>
+              <span class="bi-text-jp">前日には予約者にリマインダーが表示され、スタッフは対応内容を事前準備します。</span>
             </p>
           </div>
 
@@ -481,7 +484,7 @@
           </h2>
           <p class="bi-text">
             All reservation steps are finished and recorded. Thank you!
-            <span class="bi-text-jp">予約受付から面談・アンケート記録までの全工程が完了しました。</span>
+            <span class="bi-text-jp">予約受付から面談・アンケート記録までの全フローが完了しました。</span>
           </p>
         </div>
       </section>
@@ -533,4 +536,5 @@
 
   <script src="presentation.js"></script>
 </body>
+
 </html>
