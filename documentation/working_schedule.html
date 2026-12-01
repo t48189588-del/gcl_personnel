@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Workflow 02: Working Schedules | 勤務スケジュール管理ワークフロー</title>
+  <title>Workflow 02: Working Schedules | シフト管理ワークフロー</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
   <header class="site-header">
@@ -56,7 +58,7 @@
             <p class="title-jp">1. 月間勤務可能日程の依頼</p>
             <p class="scene-subtitle">
               Main staff initiates next month's shift planning by requesting availability from student staff.
-              <span class="jp">メインスタッフが翌月のシフト作成に向け、学生スタッフへ勤務可能日程の提出を依頼します。</span>
+              <span class="jp">メインスタッフが翌月のシフト作成に向け、学生スタッフへシフト提出を依頼します。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -69,11 +71,11 @@
           <span class="role-chip chip-purple">Main Staff / メインスタッフ</span>
           <h2 class="bi-title">
             Sends an email or Microsoft Teams message requesting next month's availability
-            <span class="bi-title-jp">メールまたはMicrosoft Teamsで翌月の勤務可能日程の提出を依頼</span>
+            <span class="bi-title-jp">メールまたはMicrosoft Teamsで翌月のシフト提出を依頼</span>
           </h2>
           <p class="bi-text">
             Reminds all Japanese and international student assistants of the submission window and deadline.
-            <span class="bi-text-jp">日本人学生スタッフおよび留学生スタッフ全員に、提出期間と締切日を通知します。</span>
+            <span class="bi-text-jp">日本人学生スタッフおよび留学生スタッフ全員に、提出期間と締切日を連絡します。</span>
           </p>
         </div>
 
@@ -91,7 +93,7 @@
             </h3>
             <p class="bi-text">
               Formal request with schedule deadline sent to staff email addresses.
-              <span class="bi-text-jp">提出期限を記載した正式な案内メールをスタッフへ送信します。</span>
+              <span class="bi-text-jp">提出期限を記載したメールをスタッフへ送信します。</span>
             </p>
           </div>
 
@@ -117,7 +119,7 @@
             <p class="title-jp">2. 勤務可能日程の提出</p>
             <p class="scene-subtitle">
               Student staff enters their complete next-month availability in Power Apps, saved directly to Excel.
-              <span class="jp">学生スタッフがPower Appsから翌月の勤務可能日程をすべて提出し、当月のExcelブックへ保存します。</span>
+              <span class="jp">学生スタッフがPower Appsから翌月のシフトをすべて提出します。これらは当月のExcelブックへ保存されます。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -130,7 +132,7 @@
           <span class="role-chip chip-blue">Student Staff / 学生スタッフ</span>
           <h2 class="bi-title">
             Opens Power Apps &amp; submits complete next-month availability schedule
-            <span class="bi-title-jp">Power Appsを開き、翌月の勤務可能日程をすべて提出</span>
+            <span class="bi-title-jp">Power Appsを開き、翌月のシフトを提出</span>
           </h2>
           <div class="grid-2" style="margin-top: 12px;">
             <div class="mini-item">
@@ -139,7 +141,7 @@
             </div>
             <div class="mini-item">
               <strong>2. Submit Full Next-Month Availability</strong>
-              <span>翌月の勤務可能日程をすべて提出</span>
+              <span>翌月のシフトを提出</span>
             </div>
           </div>
         </div>
@@ -171,7 +173,7 @@
             <p class="title-jp">3. 勤務負荷の調整</p>
             <p class="scene-subtitle">
               Main staff reviews submitted schedules and balances shifts while enforcing legal hour limits.
-              <span class="jp">メインスタッフが提出済み日程を確認し、労働時間制限を遵守しながら勤務負荷を調整します。</span>
+              <span class="jp">メインスタッフが提出されたシフトを確認し、労働時間制限を遵守しながら調整します。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -184,7 +186,7 @@
           <span class="role-chip chip-purple">Main Staff / メインスタッフ</span>
           <h2 class="bi-title">
             Opens Power Apps, reviews all submitted availability, and balances workload
-            <span class="bi-title-jp">Power Appsで勤務可能日程を確認し、日本人学生スタッフと留学生スタッフの勤務負荷を調整</span>
+            <span class="bi-title-jp">Power Appsで勤務可能日程を確認し、日本人学生スタッフと留学生スタッフのシフトを調整</span>
           </h2>
         </div>
 
@@ -194,7 +196,8 @@
             <span>MAXIMUM 25 HOURS / 月間最大25時間</span>
           </p>
           <p class="critical-warning-rule">
-            International student staff cannot work more than 25 hours per month. Exactly 25 hours is permitted. More than 25 hours is prohibited.
+            International student staff cannot work more than 25 hours per month. Exactly 25 hours is permitted. More
+            than 25 hours is prohibited.
             <br>
             留学生スタッフの月間勤務時間は25時間を超えてはならない。25時間ちょうどは可能。25時間を超える勤務は禁止。
           </p>
@@ -243,7 +246,7 @@
             <p class="title-jp">4. シフト確定・通知</p>
             <p class="scene-subtitle">
               Main staff locks in the balanced schedule, updates Excel, and notifies all staff on Teams.
-              <span class="jp">メインスタッフが調整済みシフトを確定してExcelブックを更新・保存し、Teamsチャットで通知します。</span>
+              <span class="jp">メインスタッフがシフトを確定すると、Excelブックが更新・保存されます。メインスタッフはTeamsチャットで通知します。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -256,7 +259,7 @@
           <span class="role-chip chip-green">Main Staff Action / メインスタッフ確定処理</span>
           <h2 class="bi-title">
             Finalizes the balanced schedule
-            <span class="bi-title-jp">調整済みシフトを確定</span>
+            <span class="bi-title-jp">シフトを確定</span>
           </h2>
           <p class="bi-text">
             Approved shifts are locked for next month's operations and reservation availability.
@@ -283,11 +286,11 @@
             <span class="role-chip chip-purple">Teams Notification / Teams通知</span>
             <h3 class="bi-title">
               Sends Microsoft Teams chat notification
-              <span class="bi-title-jp">Teamsチャットで翌月の確定シフトを通知</span>
+              <span class="bi-title-jp">Teamsチャットで翌月のシフトを通知</span>
             </h3>
             <p class="bi-text">
               Announces that the finalized next-month schedule is now published.
-              <span class="bi-text-jp">翌月の確定シフトが公開されたことをスタッフ全員へ通知します。</span>
+              <span class="bi-text-jp">翌月のシフトが公開されたことをスタッフ全員へ通知します。</span>
             </p>
           </div>
         </div>
@@ -301,7 +304,7 @@
             <p class="title-jp">5. 勤務スケジュールの確認</p>
             <p class="scene-subtitle">
               Student staff views the finalized next-month schedule in Power Apps and may export it to Outlook.
-              <span class="jp">学生スタッフがPower Appsで翌月全体の確定勤務予定を確認し、任意で個人Outlookへエクスポートできます。</span>
+              <span class="jp">学生スタッフがPower Appsで翌月全体の勤務予定を確認できます。任意で個人Outlookへエクスポートできます。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -334,8 +337,9 @@
             <span class="bi-title-jp">任意で個人のOutlookカレンダーにエクスポート</span>
           </h2>
           <p class="bi-text">
-            Each student staff member may optionally generate an ICS calendar export to sync shifts with their personal Outlook calendar. Not mandatory for workflow completion.
-            <span class="bi-text-jp">希望する学生スタッフは、個人のOutlookカレンダーにシフトを同期・登録できます（任意操作であり、必須ではありません）。</span>
+            Each student staff member may optionally generate an ICS calendar export to sync shifts with their personal
+            Outlook calendar. Not mandatory for workflow completion.
+            <span class="bi-text-jp">希望する学生スタッフは、個人のOutlookカレンダーにシフトを同期・登録できます。</span>
           </p>
         </div>
       </section>
@@ -370,7 +374,7 @@
             </h2>
             <p class="bi-text">
               Runs automatically Monday to Friday at 20:00 — requires zero manual intervention from staff.
-              <span class="bi-text-jp">毎週月曜日から金曜日まで20:00に自動実行され、スタッフによる手動操作は不要です。</span>
+              <span class="bi-text-jp">毎週月曜日から金曜日まで20:00に自動実行されます。スタッフによる手動操作は不要です。</span>
             </p>
           </div>
 
@@ -388,7 +392,7 @@
               </h3>
               <p class="bi-text">
                 Appends daily working schedule records for long-term archival.
-                <span class="bi-text-jp">長期保管用のマスターブックへ当日の勤務記録を追記保存します。</span>
+                <span class="bi-text-jp">長期保管用のマスターブックへ勤務記録を追記保存します。</span>
               </p>
               <span class="db-tag">Name / ブック名：GCL data</span>
             </div>
@@ -456,4 +460,5 @@
 
   <script src="presentation.js"></script>
 </body>
+
 </html>
