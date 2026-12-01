@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Workflow 03: Working Reports | 勤務報告管理ワークフロー</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
   <header class="site-header">
@@ -55,7 +57,8 @@
             <h1>1. Automatic Working Report Generation</h1>
             <p class="title-jp">1. 勤務報告の自動生成</p>
             <p class="scene-subtitle">
-              Power Automate automatically generates working report records from approved schedules—completely independent of student staff actions.
+              Power Automate automatically generates working report records from approved schedules—completely
+              independent of student staff actions.
               <span class="jp">Power Automateが承認済みの勤務スケジュールをもとに勤務報告レコードを自動生成します（学生スタッフの操作は不要です）。</span>
             </p>
           </div>
@@ -94,7 +97,8 @@
               </h2>
               <p class="bi-text">
                 <strong>ONLY</strong> records where <code>status = "approved"</code> generate working reports.
-                <span class="bi-text-jp"><code>status = "approved"</code> のレコード<strong>のみ</strong>を対象として勤務報告を生成します。</span>
+                <span class="bi-text-jp"><code>status = "approved"</code>
+                  のレコード<strong>のみ</strong>を対象として勤務報告を生成します。</span>
               </p>
             </div>
           </div>
@@ -119,7 +123,8 @@
                 <span class="bi-title-jp">勤務報告を生成 → Excelテーブル workingReports へ保存</span>
               </h3>
               <p class="bi-text">
-                For each eligible record, Power Automate creates a new working report record in Excel table <code>workingReports</code>.
+                For each eligible record, Power Automate creates a new working report record in Excel table
+                <code>workingReports</code>.
                 <span class="bi-text-jp">対象レコードごとに新しい勤務報告レコードを生成し、Excelテーブル <code>workingReports</code> に保存します。</span>
               </p>
               <span class="db-tag">Destination / 保存先：workingReports</span>
@@ -135,8 +140,9 @@
             <h1>2. Student Report Completion</h1>
             <p class="title-jp">2. 学生スタッフによる勤務報告の入力</p>
             <p class="scene-subtitle">
-              Student staff accesses pre-generated working reports in Power Apps at any time to complete descriptions and update times.
-              <span class="jp">学生スタッフはいつでもPower Appsから自動生成済みの勤務報告を確認・編集し、業務内容と勤務時間を入力・更新します。</span>
+              Student staff accesses pre-generated working reports in Power Apps at any time to complete descriptions
+              and update times.
+              <span class="jp">学生スタッフはいつでもPower Appsから自動生成済みの勤務報告を確認・編集し、業務内容と勤務時間を入力・更新することができます。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -147,8 +153,10 @@
 
         <div class="card role-data reveal reveal-1" style="padding: 12px 18px; margin-bottom: 14px;">
           <span class="bi-text">
-            <strong>Pre-Generated Record Exists:</strong> The <code>workingReports</code> row already exists before the student opens Power Apps to complete it.
-            <span class="bi-text-jp"><strong>事前生成済みレコード：</strong>学生スタッフが入力を行う時点で、Power Automateにより生成された勤務報告レコードがすでに存在しています。</span>
+            <strong>Pre-Generated Record Exists:</strong> The <code>workingReports</code> row already exists before the
+            student opens Power Apps to complete it.
+            <span class="bi-text-jp"><strong>事前生成済みレコード：</strong>学生スタッフが入力を行う時点で、Power
+              Automateにより生成された勤務報告レコードがすでに存在しています。</span>
           </span>
         </div>
 
@@ -245,8 +253,9 @@
             <h1>3. Automatic Reminder</h1>
             <p class="title-jp">3. 自動リマインダー</p>
             <p class="scene-subtitle">
-              An independent scheduled automation checks for missing work descriptions and emails the corresponding students.
-              <span class="jp">毎週定時に稼働する独立した自動処理として、業務内容が未入力の勤務報告を確認し、対象学生へメール通知します。</span>
+              An independent scheduled automation checks for missing work descriptions and emails the corresponding
+              students.
+              <span class="jp">毎週提示に、業務内容が未入力の勤務報告を確認し、対象学生へメール通知します。</span>
             </p>
           </div>
           <div class="timing-badge automation-badge">
@@ -257,7 +266,7 @@
 
         <div class="background-zone reveal reveal-1">
           <div class="background-zone-header">
-            ⚙ INDEPENDENT SCHEDULED AUTOMATION (POWER AUTOMATE) / 独立した定期自動処理
+            ⚙ INDEPENDENT SCHEDULED AUTOMATION (POWER AUTOMATE) / 定期的な自動処理
           </div>
 
           <div class="flow-horizontal reveal reveal-2">
@@ -269,7 +278,7 @@
               </h2>
               <p class="bi-text">
                 Power Automate checks working report records every Wednesday at 10:00.
-                <span class="bi-text-jp">Power Automateが毎週水曜日10:00に勤務報告レコードを自動確認します。</span>
+                <span class="bi-text-jp">Power Automateが毎週水曜日10:00に勤務報告レコードを自動で確認します。</span>
               </p>
             </div>
 
@@ -293,18 +302,19 @@
               <span class="role-chip chip-blue">3. Email to Student / メール送信</span>
               <h2 class="bi-title">
                 ✉ Reminder Email Sent
-                <span class="bi-title-jp">登録済みメールアドレスへ送信</span>
+                <span class="bi-title-jp">対象学生へメールを送信</span>
               </h2>
               <p class="bi-text">
                 Sent to the student's registered email address asking them to complete the missing work description.
-                <span class="bi-text-jp">対象学生の登録済みメールアドレスに、未入力の業務内容を記入するようリマインダーを送信します。</span>
+                <span class="bi-text-jp">対象学生のメールアドレスに、未入力の業務内容を記入するようリマインダーを送信します。</span>
               </p>
             </div>
           </div>
 
           <div class="card role-auto reveal reveal-3" style="margin-top: 14px; padding: 12px 18px;">
             <span class="bi-text">
-              <strong>Scope Note:</strong> This automated reminder specifically targets <strong>missing work description information</strong>.
+              <strong>Scope Note:</strong> This automated reminder specifically targets <strong>missing work description
+                information</strong>.
               <span class="bi-text-jp"><strong>対象範囲：</strong>この自動リマインダーは「業務内容」の未入力に対する通知です。</span>
             </span>
           </div>
@@ -318,8 +328,9 @@
             <h1>4. Main Staff Review and Approval</h1>
             <p class="title-jp">4. メインスタッフによる確認・承認</p>
             <p class="scene-subtitle">
-              Main Staff opens Power Apps at any time to verify descriptions and working times, then approves or rejects each report.
-              <span class="jp">メインスタッフはいつでもPower Appsで提出された勤務報告の業務内容と開始・終了時刻を確認し、承認または却下を判断します。</span>
+              Main Staff opens Power Apps at any time to verify descriptions and working times, then approves or rejects
+              each report.
+              <span class="jp">メインスタッフはいつでもPower Appsで提出された勤務報告の業務内容と開始・終了時刻を確認し、承認または却下できます。</span>
             </p>
           </div>
           <div class="timing-badge">
@@ -367,7 +378,7 @@
             </h3>
             <p class="bi-text">
               Update approval status and trigger backup to SharePoint and GCL Data.
-              <span class="bi-text-jp">承認ステータスを更新し、SharePointとGCL Dataへの自動バックアップを実行します。</span>
+              <span class="bi-text-jp">承認ステータスを更新すると、SharePointとGCL Dataへ自動でバックアップされます。</span>
             </p>
           </div>
 
@@ -430,7 +441,8 @@
               The approved working report record is saved directly to SharePoint.
               <span class="bi-text-jp">承認済みの勤務報告レコードをSharePointへ保存します。</span>
             </p>
-            <span class="db-tag" style="border-color: var(--blue-border); color: var(--blue);">Target / 保存先：SharePoint</span>
+            <span class="db-tag" style="border-color: var(--blue-border); color: var(--blue);">Target /
+              保存先：SharePoint</span>
           </div>
 
           <div class="card role-data">
@@ -455,7 +467,8 @@
             <h1>6. Official Working Report Generation</h1>
             <p class="title-jp">6. 公式勤務報告書の作成</p>
             <p class="scene-subtitle">
-              Twice a month, Main Staff initiates Power Automate to build the Official Working Report Excel file from approved records only.
+              Twice a month, Main Staff initiates Power Automate to build the Official Working Report Excel file from
+              approved records only.
               <span class="jp">月2回、メインスタッフが作成を開始すると、Power Automateが承認済みレコードのみを取得して公式勤務報告書（Excel）を作成します。</span>
             </p>
           </div>
@@ -505,7 +518,7 @@
           </h2>
           <p class="bi-text">
             Power Automate builds the Official Working Report Excel file, ready to be used for official submission.
-            <span class="bi-text-jp">Power Automateが公式勤務報告書（Excel）を作成し、正式な報告用として提出されます。</span>
+            <span class="bi-text-jp">Power Automateが報告用として勤務報告書（Excel）を作成します。</span>
           </p>
         </div>
       </section>
@@ -557,4 +570,5 @@
 
   <script src="presentation.js"></script>
 </body>
+
 </html>
