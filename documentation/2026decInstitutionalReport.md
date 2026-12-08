@@ -1,700 +1,673 @@
-# GCL Digital Transformation and Operational Improvement Report
+>[!Warning]
+>Document should be less than 7 pages
+# 謝辞
+
+本プロジェクトの企画、開発、導入および運用にあたり、多大なるご支援とご協力をいただいたGCLの大人スタッフならびに学生スタッフの皆様に、心より感謝申し上げます。
+
+特に、プロジェクトの各段階において、継続的なご指導、ご助言、ご理解をいただいた大人スタッフの皆様に深く御礼申し上げます。開発過程における度重なる調整や変更にも、温かいご理解とご辛抱をいただき、実際の業務に即した改善を進めることができました。皆様からいただいたご意見と信頼は、本システムの実現と導入において大きな支えとなりました。
+
+また、技術面での検証に協力してくれた学生スタッフにも感謝いたします。Power Automateのワークフローの確認、Flutterアプリケーションの動作検証、GitHubとの連携確認に加え、業務フローに関する助言や改善提案をいただきました。開発者以外の視点からシステムを確認してもらえたことは、その信頼性と実用性を高めるうえで大変貴重でした。
+
+さらに、技術文書や操作ガイドの日本語翻訳に協力してくれた学生スタッフにも、心より感謝申し上げます。その協力により、日本人学生スタッフにとっても技術情報や操作手順が理解しやすくなり、チーム全体での情報共有とシステムの円滑な利用につながりました。
+
+最後に、日々の業務の中で本システムを実際に利用し、改善に向けた意見やフィードバックを寄せてくださったGCLの皆様に、改めて感謝申し上げます。皆様の協力なくして、本プロジェクトを現在の形に実現することはできませんでした。
+
+**本プロジェクトに関わってくださったすべての皆様に、心より御礼申し上げます。**
+
+# Acknowledgements
+
+I would like to express my sincere gratitude to all GCL supervisors and student staff members for their invaluable support and cooperation throughout the planning, development, implementation, and operation of this project.
+
+First, I am deeply grateful to the supervisors for their continuous guidance, advice, understanding, and patience throughout the project. Their willingness to accommodate repeated adjustments and improvements during development made it possible to align the system with actual operational requirements. Their feedback and trust were essential to bringing this initiative into practice.
+
+I would also like to thank the student staff member who contributed to the technical verification of the project. Their assistance included reviewing Power Automate workflows, testing the Flutter applications, checking GitHub integration, and providing valuable suggestions regarding workflow design and improvement. Having the system reviewed from a perspective beyond that of its original developer was particularly valuable in improving its reliability and practical usability.
+
+My sincere appreciation also goes to the student staff member who assisted with translating the technical documentation and user guides into Japanese. This contribution made technical information and operational procedures more accessible to Japanese-speaking students, supporting better knowledge sharing and smoother system adoption across the team.
+
+Finally, I would like to thank all GCL members who have used the system in their daily activities and shared feedback for its continued improvement. Their cooperation and willingness to adapt to the new platform have been fundamental to the project's progress.
+
+**This project would not have been possible without the collective support, trust, and contributions of everyone involved. Thank you sincerely.**
+
+# グローバルコミュニケーションラウンジ（GCL）
+
+# 2026年度 活動およびデジタル業務改善報告書
+
+**九州工業大学 飯塚キャンパス**  
+**グローバルコミュニケーションラウンジ（GCL）**
+
+報告対象期間：2026年4月～12月  
+システム導入開始：2026年9月
+
+報告者：[氏名]  
+所属：[学部・学科等]
+
+---
+
+## 1. はじめに
+
+九州工業大学飯塚キャンパスのグローバルコミュニケーションラウンジ（GCL）は、日本人学生と留学生の交流およびコミュニケーションを支援するための活動やサービスを提供している。
+
+2026年度は、既存の事務業務の見直し、情報管理方法の改善、および業務を一元管理するデジタルシステムの開発に取り組んだ。
+
+従来、GCLでは勤務予定、勤務報告、予約管理などの主要な業務に、それぞれ独立したExcelファイルを使用していた。情報の入力や転記は手作業に依存しており、ファイル間の情報連携や過去の記録の集約にも課題があった。
+
+これらの課題を改善するため、2026年9月から統合型デジタル業務管理システムを段階的に導入した。
+
+本プロジェクトの主な目的は以下の2点である。
+
+1. 既存の事務手続きを改善し、情報管理の標準化と業務の効率化を図ること。
+2. 将来的な業務分析、報告、および根拠に基づく意思決定を支援するためのデータ基盤を構築すること。
+
+本報告書では、2026年度の主な取り組み、システムの構成、導入後の状況、および今後の発展可能性について報告する。
+
+## 2. 導入前の業務環境と課題
+
+GCLは、3名の大人スタッフと15名の学生スタッフで構成されている。
+
+導入前は、主に以下の3種類のExcelファイルを使用していた。
+
+- 勤務予定表
+- 勤務報告書
+- 予約管理表
+
+これらのファイルはMicrosoft Teams上で共有され、それぞれ独立して管理されていた。
+
+学生スタッフは毎月の勤務可能時間を手作業で入力し、勤務後には勤務報告書を作成していた。大人スタッフは勤務予定を調整し、予約管理表への勤務可能時間の転記や、提出された報告書の確認を行っていた。
+
+この運用には、以下のような課題があった。
+
+- 複数ファイル間での情報の重複入力と転記。
+- 入力形式や書式の不統一。
+- 情報の集約や過去の記録の確認に要する手間。
+- 入力漏れや提出忘れ。
+- 予約情報の誤削除や予期しない変更。
+- 外部利用者による予約管理表への直接編集。
+- 情報を保護するための手動バックアップ作業。
+
+これらの課題から、情報を一元的に管理し、業務ごとの手続きを統合する仕組みの必要性が明らかになった。
+
+## 3. 情報の整理と標準化
+
+2026年度の業務改善に先立ち、2025年4月から2026年7月までの過去の業務情報を調査した。
+
+対象は、4つの主要フォルダ、50個のExcelファイル、およびWebページ上の記録である。
+
+勤務報告、勤務予定、予約、活動情報について、既存データの収集、整理、形式の統一を行った。
+
+その結果、合計4,027件の記録を復元し、大人スタッフとの確認を通じて検証した。
+
+この作業では、入力形式の不統一や欠損、重複などの問題も確認された。
+
+情報を統一された表形式に整理することで、今後の検索、集計、期間比較、および業務分析に活用できる基盤を整備した。
+
+## 4. デジタル業務管理システムの構築
+
+既存業務を一元管理するため、Microsoft Power Appsを中心としたデジタル業務管理システムを開発した。
+
+本システムは、大人スタッフと学生スタッフが共通のアプリケーションを使用し、それぞれの役割に応じた機能へアクセスできる構成となっている。
+
+### 4.1 システム構成
+
+|構成要素|使用技術|主な役割|
+|---|---|---|
+|ユーザーインターフェース|Microsoft Power Apps|内部利用者向けアプリケーション|
+|ワークフロー自動化|Power Automate|データ処理、転送、通知|
+|業務データ|Excel Online|月次業務情報および統合記録|
+|バックアップ|SharePoint Lists|業務別のバックアップ記録|
+|データ処理|Office Scripts|データ変換、帳票生成|
+|外部予約システム|Vercel|外部利用者向け予約サイト|
+|多言語対応|Microsoft Translator|インターフェースの翻訳|
+
+### 4.2 システム全体構成
+
+```mermaid
+flowchart TD
+    A[大人スタッフ・学生スタッフ] --> B[Power Apps]
+    B --> C[Power Automate]
+    C --> D[Office Scripts]
+    C --> E[当月業務用Excel]
+    E --> F[GCL統合データ]
+    C --> G[SharePoint Lists]
+
+    H[外部利用者] --> I[Vercel予約サイト]
+    I --> J[HTTPエンドポイント]
+    J --> C
+    C --> K[自動メール通知]
+    K --> H
+```
+![alt text](image.png)
+_Figure 1. Main staff interface within the Power Apps application._
+
+![alt text](image-1.png)
+_Figure 2. Student staff interface within the Power Apps application._
+
+Power Appsを操作画面として使用し、データ処理やファイルへの書き込みはPower AutomateとOffice Scriptsを通じて行う。
+
+これにより、スタッフが内部のデータファイルを直接編集することなく、必要な業務情報を登録・確認できる仕組みを構築した。
+
+### 【スクリーンショット 1：システム全体の画面構成】
+
+**配置場所：** 本節のシステム構成説明の直後。
+
+**撮影対象：**
+
+- Power Appsの大人スタッフ用ホーム画面。
+- Power Appsの学生スタッフ用ホーム画面。
+
+**目的：** 同一アプリケーション内で、利用者の役割に応じた画面が提供されていることを示す。
+
+推奨ファイル名：
+
+`images/01_role_based_application.png`
+
+!ここにPower Appsの大人スタッフ画面と学生スタッフ画面を配置
+
+_図1. Power Appsによる役割別インターフェース_
+
+## 5. 主な業務機能
+
+### 5.1 勤務予定管理
+
+学生スタッフはPower Appsから翌月の勤務可能時間を提出する。
+
+大人スタッフは提出された情報を確認し、承認または差し戻しを行う。
+
+勤務予定の調整では、留学生の月間勤務時間を25時間以内とする運用ルールを適用している。上限を超える場合は、勤務予定の修正が必要となる。
+
+従来のExcelファイルを使用しない形での運用に変更した。
+
+### 5.2 勤務報告管理
+
+承認済みの勤務予定を基に、Power Automateが勤務報告用の情報を自動生成する。
+
+勤務時間などの基本情報があらかじめ入力されるため、学生スタッフは主に活動内容の記述と実際の勤務時間の確認を行う。
+
+提出された勤務報告は、Power Appsを通じて大人スタッフが確認し、承認または差し戻しを行う。
+
+また、活動内容が未入力の報告に対するリマインドや、承認済み情報を利用した正式な勤務報告書の生成も自動化している。
+
+なお、HRを含む他部署で使用されている正式な勤務報告書Excelファイルは引き続き使用されており、その情報を自動処理によって反映している。
+
+### 5.3 予約管理
+
+外部利用者は、Vercel上で公開されている専用予約サイトから予約申請を行う。
+
+入力情報はHTTPエンドポイントを経由してPower Automateに送信され、処理後、業務用データに記録される。
+
+大人スタッフはPower Appsから以下の操作を行うことができる。
+
+- 予約の承認および却下。
+- 学生スタッフの割り当ておよび変更。
+- 予約のキャンセルおよび日程変更。
+- 予約ステータスの管理。
+
+予約ステータスが変更されると、外部申請者に自動メールが送信される。
+
+この構成により、外部利用者が内部の予約管理ファイルを直接編集する必要がなくなった。
+
+### 5.4 イベント・スタッフ管理
+
+大人スタッフは、スタッフ情報やイベント情報をアプリケーションから管理できる。
+
+イベントについては、開催日時、場所、説明、ステータス、および関連するメディアフォルダなどを管理する。
+
+学生スタッフは、開催予定のイベント情報を確認し、自身のプロフィール情報を更新できる。
+
+### 5.5 多言語対応
+
+Power AppsではMicrosoftの翻訳サービスを利用し、ユーザーの言語設定に応じてインターフェースを翻訳する仕組みを導入した。
+
+これにより、日本人学生と留学生の双方が同じシステムを利用できる環境を整備した。
+
+なお、多言語対応による利用者の満足度や操作性の改善について、定量的な評価はまだ実施していない。
+
+## 6. 導入後の運用状況と成果
+
+システムは2026年9月から段階的に導入され、2026年12月時点では、大人スタッフ3名と学生スタッフ15名の計18名が、主な業務インターフェースとして利用している。
+
+初期導入時は、実際の操作を通じて利用方法を習得する形で運用を開始した。
+
+大人スタッフおよび学生スタッフ向けの操作手順書も作成しており、現在は承認待ちである。
+
+学生スタッフから寄せられた情報表示に関する軽微な改善要望については、対応を完了している。
+
+また、3名すべての大人スタッフから、業務改善につながっているとの評価を得ている。
+
+主な評価内容は以下のとおりである。
+
+- 情報の確認と表示が容易になった。
+- 手作業による情報入力が減少した。
+- 正式な業務書類の作成が標準化された。
+- 管理業務を以前より迅速に進められるようになった。
+
+### 6.1 勤務報告
+
+- 学生1人あたり月平均約14件の報告。
+- 15名全体で月約210件と推計。
+- 1日分の報告提出は、実際の利用状況において1分未満。
+- 勤務時間などの基本情報は自動入力される。
+
+![alt text](image-3.png)
+_図3. 勤務情報の自動入力と報告管理_
+
+### 6.2 予約管理
+
+2026年9月から11月までに約30件の予約が新システムを通じて記録された。
+
+大人スタッフは、予約一覧、割り当て、ステータスなどを含む全体の確認を15分未満で行える。
+
+また、予約ステータスの変更に伴う外部利用者へのメール通知も自動化されている。
+![alt text](image-4.png)
+_Figure 4. Website reservation screen ._
+
+![alt text](image-5.png)
+_Figure 3. Automated working information and report management._
+
+### 6.3 情報管理の信頼性
+
+システム導入後、以下の事象は報告されていない。
+
+- データ消失。
+- データ復旧作業の発生。
+- 書式不備のある提出。
+- 内部データへの不正な直接変更。
+- システム停止。
+
+日次バックアップおよびSharePoint Listsによる追加バックアップを実施している。
+
+ただし、これらは運用上の観察結果であり、稼働率の独立した測定や導入前後の障害発生率の比較は行っていない。
+
+また、導入前の作業時間に関する体系的な記録がないため、業務時間の削減率を定量的に示すことはできない。
+
+### 【スクリーンショット 2：勤務報告管理】
+
+**配置場所：** 6.1 勤務報告の直後。
+
+**撮影対象：**
+
+- 学生スタッフ側の勤務報告入力画面。
+- 勤務時間が自動入力されている状態。
+- 大人スタッフ側の勤務報告確認画面。
+
+推奨ファイル名：
+
+`images/02_working_reports.png`
+
+!ここに勤務報告画面を配置
+
+_図2. 勤務情報の自動入力と報告管理_
+
+### 【スクリーンショット 3：予約管理】
+
+**配置場所：** 6.2 予約管理の直後。
+
+**撮影対象：**
+
+- 外部予約サイトの予約フォーム。
+- Power Appsの大人スタッフ用予約一覧。
+
+可能であれば、外部サイトと内部管理画面を並べて配置する。
+
+推奨ファイル名：
+
+`images/03_reservation_management.png`
+
+!ここに外部予約サイトと内部管理画面を配置
+
+_図3. 外部予約受付と内部管理の連携_
+
+## 7. 技術的な継続性とドキュメント整備
+
+本プロジェクトでは、将来的な保守や技術的な引き継ぎを考慮し、GitHub上に技術ドキュメントを整備した。
+
+公開リポジトリ： https://github.com/t48189588-del/gcl_personnel
+
+主な収録内容は以下のとおりである。
+
+- Power Automateのワークフロー仕様。
+- Office Scriptsおよびデータ構造。
+- 業務処理の技術仕様。
+- 英語・日本語対応のアニメーション付き業務フロー資料。
+- 環境構築およびデプロイ手順。
+- Flutterによる別実装。
+- 技術的な再現を支援するドキュメント。
+
+現在の本番システムはMicrosoft 365のサービスおよびライセンスに依存している。また、外部予約サイトはVercel上で運用している。
+
+一方、Microsoftのサービスが利用できなくなった場合などに備え、別途Flutterによる代替実装も開発している。
+
+このFlutterアプリケーションは現在の日常業務では使用しておらず、代替実装および技術的な検証を目的としたものである。
+
+技術資料とソースコードを整備することで、開発者以外の技術担当者でもシステム構成や処理内容を理解し、将来的な保守や再構築を検討できる環境を目指している。
+![alt text](image-7.png)
+_Figure 4. Technical documentation_
+
+![alt text](image-8.png)
+_Figure 5. workflow visualization._
+
+## 8. 今後の発展可能性
+
+標準化された業務データを活用することで、今後はより体系的な業務分析が可能になると考えられる。
+
+具体的には、以下のような分析が検討できる。
+
+- 勤務予定と実際の勤務時間の比較。
+- 学生スタッフの業務負担の分布。
+- 予約件数、承認率、キャンセル傾向。
+- 時間帯や場所ごとの予約需要。
+- イベントの実施状況と利用状況。
+- 言語サポートに関する需要。
+
+例えば、過去の予約情報を比較することで、時間帯や場所ごとの需要を把握し、スタッフ配置の検討に活用できる可能性がある。
+
+また、月次報告の自動生成、インタラクティブなダッシュボード、AIを活用した業務報告の作成なども将来的な開発候補として考えられる。
+
+ただし、現在の段階では、標準化されたKPI報告制度や管理ダッシュボードは承認・導入されていない。
+
+これらは今後、大人スタッフとの協議を通じて検討する提案事項である。
+
+## 9. おわりに
+
+2026年度のGCLデジタル業務管理プロジェクトでは、勤務予定、勤務報告、予約、イベント情報など、複数の業務を統合的に管理するシステムを構築した。
+
+Power Appsを中心とした利用環境に、Power Automate、Office Scripts、Excel Online、SharePoint Lists、および外部予約サイトを連携させることで、従来の分散した手作業中心の業務環境を改善した。
+
+現在ではGCLの全スタッフ18名がシステムを利用しており、大人スタッフからも業務改善に関する肯定的な評価を得ている。
+
+また、情報の標準化と技術ドキュメントの整備により、今後の業務分析、システム保守、および機能拡張に向けた基盤を構築した。
+
+今後は、GCLの運用状況や管理上のニーズを踏まえながら、標準化された業務報告や分析機能の導入を段階的に検討していく。
+
+---
+
+報告者：[氏名]  
+九州工業大学 飯塚キャンパス  
+報告基準日：2026年12月
+
+---
+
+# GCL Digital Operations Management and Improvement Report — 2026
 
 **Global Communication Lounge (GCL)**  
-Kyushu Institute of Technology — Iizuka Campus  
-**Reporting date:** December 2026  
-**Prepared by:** [Full Name] — [Project Position / Student Status]
+Kyushu Institute of Technology – Iizuka Campus, Japan
 
----
-# Acknowledgments and Formal Salutation
+Reporting period: April–December 2026  
+System implementation: September 2026 onward
 
-To the Supervisors and Student Staff of the Global Communication Lounge,
-
-First, sincere appreciation is extended to the GCL supervisory staff for their cooperation, guidance, and continued support throughout the review and development of the operational management system.
-
-Their explanations of existing administrative procedures, clarification of operational requirements, and assistance in verifying historical information were essential to understanding the original working environment and establishing an appropriate framework for improvement.
-
-Special acknowledgment is also extended to the <span style="color: cyan">菅原羽奈-さん and 岩田知大-さん</span> who contributed to this initiative.
-
-<span style="color:cyan">菅原羽奈-さん</span> provided valuable assistance in documenting GCL's operational processes and organizing information regarding existing administrative procedures. This contribution supported the standardization of operational knowledge and the development of clearer documentation.
-
-<span style="color:cyan">岩田知大-さん</span> assisted with the translation of documentation between Japanese and English, helping make the resulting materials more accessible to both Japanese and international members of the GCL community.
-
-The cooperation of all staff members has contributed to the development of a more structured operational environment and a foundation for continued improvement.
-
-Thank you for your time, cooperation, and contributions to this initiative.
-
-**[Full Name]**  
-**[Project Position / Student Status]**  
-Global Communication Lounge  
-Kyushu Institute of Technology — Iizuka Campus
+Project Developer: [Name]  
+Affiliation: [Academic Department / Program]
 
 ---
 
-# Executive Summary
+## 1. Introduction
 
-## GCL Digital Transformation and Operational Improvement
+The Global Communication Lounge (GCL) at Kyushu Institute of Technology's Iizuka Campus provides services and activities that promote communication between Japanese and international students.
 
-**Global Communication Lounge — Kyushu Institute of Technology, Iizuka Campus**
+During 2026, activities included reviewing existing administrative procedures, improving information management, and developing a centralized digital operations management system.
 
-### Project overview
+Previously, GCL relied primarily on separate Excel workbooks to manage working schedules, working reports, and reservations. Information entry and transfer were largely manual, while information across the different workbooks remained disconnected.
 
-The Global Communication Lounge (GCL) transitioned from independently maintained Excel-based administrative processes to an integrated digital operations management platform, progressively implemented from September 2026.
+To address these limitations, an integrated digital management platform was progressively introduced from September 2026.
 
-Previously, working schedules, working reports, and reservations were managed through separate Excel workbooks. Information was entered manually, frequently transferred between documents, and maintained without a standardized data structure. These conditions increased administrative workload and made it difficult to maintain consistent information and evaluate operational activities.
+The project pursued two main objectives:
 
-The new platform centralizes these processes through Microsoft Power Apps, Power Automate, Excel, SharePoint Lists, and an external reservation website.
+1. Improve existing administrative procedures and standardize information management.
+2. Establish structured operational information that can support future reporting, analysis, and evidence-based management decisions.
 
-### Historical information recovery
+This report summarizes the main activities, system implementation, observed outcomes, and opportunities for future development.
 
-Before implementation, historical operational information covering April 2025 to July 2026 was collected, reviewed, and standardized from four main folders, 50 Excel workbooks, and webpage-based records.
+## 2. Initial Operational Environment
 
-<grid columns={2} gap={2}>
-<grid-item>
-<title size="2xl" color="default" tabularNums>4,027</title>
-<text color="secondary" size="xs">Historical records recovered</text>
-</grid-item>
-<grid-item>
-<title size="2xl" color="default" tabularNums>18</title>
-<text color="secondary" size="xs">Current platform users</text>
-</grid-item>
-<grid-item>
-<title size="2xl" color="default" tabularNums>50</title>
-<text color="secondary" size="xs">Excel workbooks reviewed</text>
-</grid-item>
-<grid-item>
-<title size="2xl" color="default" tabularNums>3</title>
-<text color="secondary" size="xs">Main operational processes integrated</text>
-</grid-item>
-</grid>
+GCL consists of three supervisors and fifteen student staff members, including Japanese and international students.
 
-### Operational improvements
-
-The platform provides a unified interface for supervisors and student staff.
-
-- Working reports automatically retrieve relevant schedule information, reducing repeated manual entry.
-- Student staff can submit working reports in less than one minute per daily entry.
-- Supervisors can filter working reports and review total working hours and days centrally.
-- Working schedules are submitted and approved through the application.
-- External reservations are submitted through a dedicated website and processed automatically.
-- Reservation status changes trigger automatic email notifications.
-- Daily backups are maintained for working reports, schedules, and reservations.
-
-All three supervisors have reported improvements in their work following implementation.
-
-No data loss, restoration incidents, incorrectly formatted submissions, or system downtime have been reported since implementation.
-
-### Future operational development
-
-The standardized data structure establishes the foundation for calculating operational indicators, including working hours, schedule fulfillment, staff workload distribution, reservation trends, and service utilization.
-
-The next development stage may include standardized KPI reporting, operational dashboards, historical comparisons, and further automation.
-
-**Overall assessment:** The initiative has established an integrated operational information framework for GCL, improving access to administrative information while creating the foundation for future measurement, planning, and continuous improvement.
-
-_Note: Historical performance comparisons were not recorded under the original manual system. Therefore, quantitative improvement percentages have not been established._
-
----
-
-# 1. Executive Summary
-
-This report presents the digital transformation and operational improvements implemented at the Global Communication Lounge (GCL), Kyushu Institute of Technology, Iizuka Campus.
-
-Before September 2026, GCL administrative processes relied primarily on manually maintained Excel workbooks for working schedules, working reports, and reservations. These documents were independently managed, requiring staff to repeatedly enter, transfer, and verify information across multiple files. The absence of standardized data structures also limited the ability to consolidate historical information and systematically evaluate operational activities.
-
-To address these challenges, an integrated digital operations management platform was introduced progressively from September 2026. The platform combines Microsoft Power Apps, Excel, SharePoint Lists, Power Automate, Office Scripts, and an external reservation website to centralize administrative processes and automate information management.
-
-The transformation included two major components: the recovery and standardization of historical operational information, and the development of a digital platform for continuous data collection and daily administrative management.
-
-Historical information covering April 2025 to July 2026 was reviewed and consolidated from four main folders, 50 Excel workbooks, and webpage-based records. A total of 4,027 operational records were recovered and organized, comprising 1,328 working records, 2,427 schedule records, 264 reservation records, and 8 activity records.
-
-The implemented platform currently supports all 18 GCL staff members, including three supervisors and 15 student staff members. It provides a unified interface for submitting and reviewing working reports, managing schedules, processing reservations, and maintaining event and staff information.
-
-Since implementation, operational observations indicate improvements in information accessibility, administrative coordination, and data reliability. Student staff currently submit approximately 14 working reports per month on average, with each daily report entry taking less than one minute. Supervisors can review and filter working reports through a centralized interface and manage reservation information within approximately 15 minutes.
-
-No data loss, restoration incidents, incorrectly formatted submissions, or system downtime have been reported since implementation.
-
-Although standardized KPI reporting has not yet been adopted, the structured data architecture provides the foundation for future operational analysis, including staff workload distribution, working-hour comparisons, reservation trends, and service utilization.
-
-The project therefore represents not only a transition from manual documentation to digital administration, but also the establishment of an operational information framework intended to support GCL's future planning, management, and continuous improvement.
-
-# 2. Background and Original Operational Environment
-
-## 2.1 GCL operational structure
-
-The Global Communication Lounge provides services and activities involving Japanese and international students at Kyushu Institute of Technology, Iizuka Campus.
-
-Its daily operations involve student staff members and supervisors responsible for coordinating working schedules, documenting activities, managing reservations, and supporting visitors.
-
-The operational workforce consists of three supervisors and 15 student staff members.
-
-Given the international composition of the student workforce, administrative procedures must accommodate different language backgrounds and varying levels of familiarity with digital tools.
-
-## 2.2 Original information management system
-
-Before September 2026, GCL primarily relied on three independent Excel workbooks:
+Before implementation, three principal Excel workbooks supported daily operations:
 
 - Working schedules.
 - Working reports.
 - Reservations.
 
-All documents were hosted through Microsoft Teams and made available for editing by relevant organizational users.
+The workbooks were independently maintained and shared through Microsoft Teams.
 
-Information was entered manually by staff members, and the workbooks were not interconnected.
+Students manually submitted monthly availability and working reports. Supervisors coordinated schedules, transferred availability information into the reservation workbook, and reviewed submitted reports.
 
-Consequently, the completion of one administrative process frequently required consulting information stored in another document.
+This arrangement presented several challenges:
 
-### Working schedules
+- Repeated information entry across different workbooks.
+- Inconsistent documentation and formatting.
+- Difficulty consolidating operational information.
+- Incomplete submissions and forgotten updates.
+- Accidental changes or deletion of reservation information.
+- External visitors having direct editing access to reservation records.
+- Manual backup procedures.
 
-At the beginning of each month, student staff members manually entered their availability into the working schedule workbook.
+These limitations demonstrated the need for centralized information management and more controlled administrative processes.
 
-Supervisors subsequently reviewed the information and used it to coordinate staff assignments.
+## 3. Information Standardization
 
-The available working periods were also manually transferred into the reservation workbook to communicate reservation availability to external visitors.
+An assessment of historical information covering April 2025 through July 2026 identified inconsistent formats and information structures across existing documents.
 
-### Working reports
+The assessment involved four main folders, fifty Excel workbooks, and webpage-based records.
 
-Student staff members manually completed their working reports.
+Available historical information was collected, reviewed, and standardized for working reports, working schedules, reservations, and activities.
 
-To record their working hours, staff needed to consult the working schedule workbook, locate the corresponding information, and copy it into the working report workbook.
+A total of 4,027 records were recovered and validated through supervisor consultation.
 
-This process required switching between documents and repeatedly entering information that was already available elsewhere.
+The original information contained missing entries, duplicates, and inconsistent formats.
 
-### Reservations
+The standardization process established structured records that can support filtering, aggregation, historical comparisons, and future operational analysis.
 
-The reservation workbook allowed individuals throughout the organization, including people outside GCL, to edit its contents.
+## 4. Digital Operations Management System
 
-External visitors used the workbook to submit reservation information.
+A centralized operational platform was developed using Microsoft Power Apps and supporting Microsoft services.
 
-Because multiple users could modify the same document, accidental deletion and unannounced changes to existing reservations were reported.
+The system provides a single internal application with role-based functionality for supervisors and student staff.
 
-Manual backups were therefore necessary to reduce the risk of information loss.
+### 4.1 Technology Architecture
 
-Supervisors were also responsible for manually maintaining reservation availability based on student staff schedules.
-
-## 2.3 Identified operational limitations
-
-The original documentation environment presented several challenges.
-
-**Information consistency**
-
-Information was frequently entered using free-form text and spreadsheet positioning rather than standardized tabular structures. This limited the application of conventional Excel analytical functions, including pivot tables and structured summaries.
-
-**Administrative workload**
-
-Staff repeatedly transferred information between workbooks. Manual documentation and formatting could require considerable time, with an observed instance taking up to approximately two hours.
-
-**Information reliability**
-
-Accidental overwriting, deletion, inconsistent formatting, and missing submissions created additional administrative work.
-
-**Document management**
-
-Independent workbooks required separate maintenance and made it difficult to obtain a consolidated overview of GCL activities.
-
-**Operational analysis**
-
-The absence of standardized information structures prevented the consistent collection and analysis of operational indicators. Before September 2026, no established KPI reporting framework was maintained.
-
-These limitations indicated the need for an integrated information management approach.
-
-# 3. Historical Data Recovery and Standardization
-
-## 3.1 Assessment and collection
-
-Before the new platform entered operational use, existing GCL records were reviewed to establish an initial overview of historical activities.
-
-The assessment covered April 2025 through July 2026.
-
-The source material included four main folders, 50 Excel workbooks, and webpage-based records.
-
-Historical information was collected, reviewed, cleaned, and standardized using Microsoft Office Scripts and Power Automate.
-
-Where necessary, information was verified through consultation with the supervisor to recover missing or unclear historical records.
-
-Following this process, all available historical information was recovered.
-
-## 3.2 Recovered operational records
-
-The resulting dataset contains 4,027 records across four operational categories.
-
-|Information category|Recovered records|
-|---|---:|
-|Working reports|1,328|
-|Working schedules|2,427|
-|Reservations|264|
-|Activities|8|
-|**Total**|**4,027**|
-
-The original information contained missing entries, duplicate records, and inconsistencies. Although these issues were addressed during the standardization process, their individual quantities were not systematically recorded.
-
-The final dataset provides a consolidated historical reference for subsequent operational monitoring.
-
-## 3.3 Standardized data structure
-
-The collected information was organized into common categories and structured tabular formats.
-
-This standardization supports:
-
-- Consistent information storage.
-- Filtering and aggregation.
-- Historical comparisons.
-- Working-hour calculations.
-- Reservation trend analysis.
-- Future KPI development.
-- Potential migration to alternative platforms.
-
-The standardized structure also provides a common foundation for the digital platform and future reporting functions.
-
-# 4. Digital Operations Management Platform
-
-## 4.1 System overview
-
-The new platform was progressively introduced from September 2026 to centralize GCL administrative processes.
-
-Its primary interface was developed using Microsoft Power Apps, allowing supervisors and student staff to access the functions relevant to their responsibilities from a single screen.
-
-The system integrates several Microsoft services and an external website to manage information from submission through processing, storage, review, and notification.
-
-## 4.2 Technical architecture
-
-The platform consists of the following components:
-
-|Component|Technology|Main function|
-|---|:---:|:---:|
-|User interface|Power Apps|Centralized operational interface|
-|Current operational records|Excel|Current-month data management|
-|Historical operational records|Excel|Consolidated GCL data storage|
-|Backup records|SharePoint Lists|Process-specific backup storage|
-|Workflow automation|Power Automate|Data processing and automated actions|
-|Data transformation|Office Scripts|Formatting and data manipulation|
-|External reservation interface|Vercel website|Reservation submission by external visitors|
-|Alternative implementation|Flutter|Contingency platform, not currently deployed|
-
-### Information processing
-
-Information submitted through Power Apps and the external reservation website is processed through Power Automate before being stored in the operational data structures.
-
-This approach reduces direct interaction with the underlying workbooks and provides standardized processing.
-
-The current-month data workbook supports active operations, while the GCL data workbook maintains consolidated records.
-
-SharePoint Lists provide additional backup records for working reports, working schedules, and reservations.
-
-Daily backup operations transfer current-month information into the GCL data workbook for each process.
-
-## 4.3 Student staff functionality
-
-Student staff can access the following functions through Power Apps:
-
-**Working schedules**
-
-- View schedules across multiple months.
-- Review schedule approval status.
-- Submit availability for the following month.
-
-**Working reports**
-
-- Submit daily working reports.
-- Review relevant working information.
-- Edit report fields where necessary.
-
-**Reservations and events**
-
-- View assigned reservations.
-- Review upcoming events.
-- Access event dates, times, titles, locations, and descriptions.
-
-**Personal information**
-
-- Edit language preferences.
-- Update academic level.
-- Update country and campus information.
-- Maintain personal profile descriptions.
-
-## 4.4 Supervisor functionality
-
-The supervisor interface provides centralized administrative control.
-
-**Working schedules**
-
-- Review submitted availability.
-- Approve or reject schedules.
-
-**Working reports**
-
-- Review submitted reports.
-- Filter information by student staff member.
-- Check total working hours and working days.
-- Approve or reject reports.
-
-**Reservations**
-
-- Review reservation requests.
-- Approve or reject requests.
-- Reassign student staff members.
-- Update reservation status.
-- Manage cancellations and rescheduling.
-
-Reservation status changes automatically trigger email notifications to external requestors through Power Automate.
-
-**Staff and event management**
-
-- Add or remove staff members.
-- Create, edit, and remove events.
-- Maintain event dates, locations, descriptions, and status.
-- Access associated media folders.
-
-## 4.5 External reservation interface
-
-A separate website hosted on Vercel was developed to allow external visitors to submit reservation requests without directly accessing internal GCL workbooks.
-
-The submitted information is transferred to Power Automate, formatted, and recorded in the current-month operational data workbook.
-
-Supervisors then manage the requests through Power Apps.
-
-This approach separates external information submission from internal operational management and removes the need for external users to edit shared reservation workbooks.
-
-## 4.6 Multilingual accessibility
-
-The Power Apps interface incorporates Microsoft's translation service to localize application content according to individual user language settings.
-
-This functionality is intended to support both Japanese and international student staff.
-
-The implementation provides a common operational interface while accommodating the linguistic diversity of the GCL workforce.
-
-The actual language selections and quantitative accessibility outcomes have not yet been evaluated.
-
-# 5. Implementation and Operational Adoption
-
-## 5.1 Implementation timeline
-
-The transformation followed a gradual implementation process.
-
-|Period|Main activities|
-|---|---|
-|April–August 2026|Process investigation and documentation|
-|September 2026|Historical data consolidation and initial operational report|
-|September 2026 onward|Progressive implementation of the digital platform|
-|September–November 2026|Initial operational use and reservation processing|
-|December 2026|Current operational assessment|
-
-The initial operational report was prepared in September 2026 using the historical records collected and standardized before the new platform entered operational use.
-
-The subsequent implementation established a new method for collecting and managing operational information.
-
-## 5.2 Staff adoption
-
-The platform has become the primary operational interface for all GCL staff members.
-
-Its current user group consists of:
-
-- 3 supervisors.
-- 15 student staff members.
-
-Implementation was gradual rather than simultaneous.
-
-The system became the required method for recording operational information and accessing the relevant administrative processes.
-
-No formal training was initially conducted. Staff learned to use the platform through practical interaction.
-
-A step-by-step PowerPoint training document has also been prepared for both supervisors and student staff. This material is currently pending approval.
-
-Minor requests concerning information presentation were received from student staff and subsequently implemented.
-
-# 6. Operational Impact Assessment
-
-This section evaluates the observed changes following the introduction of the platform.
-
-Because the original environment did not maintain systematic performance measurements, historical time comparisons and quantified improvement percentages are not available. Accordingly, the assessment distinguishes documented operational changes from improvements that require further measurement.
-
-## 6.1 Working report management
-
-The previous working report process required student staff to consult the schedule workbook and manually copy working hours into the report workbook.
-
-The new platform automatically populates relevant information, including working hours and associated event information where applicable.
-
-Student staff primarily need to provide activity descriptions and submit their reports.
-
-Current observations indicate:
-
-|Indicator|Current result|
-|---|---:|
-|Student staff|15|
-|Average reports per student per month|Approximately 14|
-|Estimated total monthly reports|Approximately 210|
-|Time per daily report entry|Less than 1 minute|
-
-The estimated monthly report volume is calculated using the average of 14 reports per student across 15 student staff members.
-
-Supervisors also benefit from consolidated report access, allowing records to be filtered by student and reviewed alongside total working hours and working days.
-
-This reduces the need to consult multiple independent documents when reviewing staff activities.
-
-## 6.2 Working schedule management
-
-Working schedules are now submitted and reviewed through Power Apps.
-
-Student staff can submit their availability for the following month, while supervisors can approve or reject submissions through the same interface.
-
-Previously, supervisors needed to manually maintain the reservation availability information using the schedule workbook.
-
-The integrated workflow provides centralized access to availability and approval information, supporting the coordination of Japanese and international student staff.
-
-Although workload allocation remains an important supervisory responsibility, the information required for schedule management is now accessible through a common interface.
-
-## 6.3 Reservation management
-
-The reservation process has transitioned from an organization-wide editable Excel workbook to a dedicated external submission website and internal management interface.
-
-Approximately 30 reservation requests were recorded between September and November 2026.
-
-Supervisors can now review all reservation records in less than 15 minutes and manage their status through Power Apps.
-
-Available actions include approval, rejection, reassignment, cancellation, and rescheduling.
-
-Whenever a reservation status changes, an automated email is sent to the external requestor.
-
-This arrangement separates external submission from internal reservation management and reduces direct exposure of internal operational records.
-
-Historical measurements of reservation processing time are unavailable, so the extent of time reduction cannot yet be quantified.
-
-## 6.4 Information reliability and protection
-
-The new information management structure introduces automated processing and daily backup operations.
-
-Since implementation, the following have been reported:
-
-- No data loss.
-- No requirement for data restoration or recovery.
-- No incomplete or incorrectly formatted submissions reported.
-- No system downtime reported.
-- Daily backups maintained across the three principal operational processes.
-
-The original working report Excel files remain in use because other university departments, including HR, rely on them. However, their information is now populated through Power Automate and Excel Scripts rather than manual staff entry.
-
-The original working schedule and reservation workbooks are no longer used directly by GCL staff for normal operations.
-
-These changes provide a more controlled method of managing operational information.
-
-However, because the original system did not maintain comparable incident statistics, a numerical reduction in errors or data loss cannot be established.
-
-## 6.5 Administrative coordination
-
-The centralized interface provides supervisors with a consolidated view of working reports, schedules, and reservations.
-
-This improves access to information required for daily administrative decisions.
-
-All three supervisors have indicated that the new system has improved their work.
-
-The main remaining administrative challenge identified in staffing management concerns balancing workloads between Japanese and international student staff members.
-
-The platform provides access to availability and scheduling information through a centralized interface, supporting this coordination process.
-
-## 6.6 Operational comparison
-
-The following table summarizes the principal differences between the original and current environments.
-
-|Operational area|Previous environment|Current environment|
+|Component|Technology|Main responsibility|
 |---|---|---|
-|Working reports|Manual entry and copying|Automated pre-filling and submission|
-|Working schedules|Manually maintained Excel|Centralized submission and approval|
-|Reservations|Shared editable workbook|External website and controlled internal management|
-|Information access|Multiple independent workbooks|Unified interface|
-|Data formatting|Free-form spreadsheet layouts|Standardized tabular records|
-|Supervisor review|Manual document inspection|Filtering and consolidated review|
-|Notifications|Manual communication|Automated email updates|
-|Backup operations|Manual backups|Daily automated backups|
-|Staff accessibility|Shared Excel documents|Multilingual application interface|
-|KPI preparation|No standardized framework|Structured data available for KPI calculations|
+|User interface|Microsoft Power Apps|Internal application|
+|Workflow automation|Power Automate|Data processing, transfers, notifications|
+|Operational data|Excel Online|Monthly operations and consolidated records|
+|Backup records|SharePoint Lists|Process-specific backups|
+|Data processing|Office Scripts|Data transformation and document generation|
+|External reservation system|Vercel|External visitor reservation portal|
+|Localization|Microsoft Translator|Interface translation|
 
-# 7. KPI Availability and Future Operational Analysis
+### 4.2 Simplified System Architecture
+```mermaid
+flowchart TD
+    A[Supervisors and Student Staff] --> B[Power Apps]
+    B --> C[Power Automate]
+    C --> D[Office Scripts]
+    C --> E[Current-Month Excel]
+    E --> F[GCL Consolidated Data]
+    C --> G[SharePoint Lists]
 
-## 7.1 Establishing the foundation for KPI measurement
+    H[External Visitors] --> I[Vercel Reservation Portal]
+    I --> J[HTTP Endpoint]
+    J --> C
+    C --> K[Automated Email Notifications]
+    K --> H
+```
 
-Before the digital transformation, operational information was distributed across independent documents and lacked consistent data structures.
+Power Apps provides the user interface, while Power Automate and Office Scripts process and transfer information to the operational data structures.
 
-As a result, standardized operational indicators were not maintained.
+This design allows staff to manage information through the application without directly editing the underlying operational workbooks.
 
-The historical data consolidation and new information architecture provide the foundation for calculating and monitoring a range of indicators.
+![alt text](image.png)
+_Figure 1. Main staff interface within the Power Apps application._
 
-These indicators can support future assessments of staffing, service demand, reservation activity, and resource utilization.
+![alt text](image-1.png)
+_Figure 2. Student staff interface within the Power Apps application._
+## 5. Main Operational Functions
 
-## 7.2 Potential staffing indicators
+### 5.1 Working Schedule Management
 
-The standardized information structure makes it possible to calculate:
+Student staff submit their availability for the following month through Power Apps.
 
-- Active student staff numbers.
-- Scheduled working hours.
-- Actual reported working hours.
-- Number of working days.
-- Schedule fulfillment rates.
-- Availability versus approved working schedules.
-- Individual and collective workload distribution.
+Supervisors review submissions and approve or reject schedules.
 
-These indicators could support the evaluation of staffing allocation and workload balance.
+The scheduling process includes a monthly maximum of 25 working hours for international student staff. Schedules exceeding this limit require revision.
 
-## 7.3 Potential service indicators
+The original working schedule workbook is no longer used directly by GCL staff for normal operations.
 
-Reservation and activity records can support analysis of:
+### 5.2 Working Report Management
 
-- Total reservation requests.
-- Approved reservations.
-- Rejected reservations.
-- Cancelled reservations.
-- Rescheduled reservations.
-- Successfully completed reservations.
-- Reservation distribution by location.
-- Activity by weekday.
-- Language support requests.
-- Event utilization.
+Power Automate automatically generates working report records from approved schedules.
 
-These measurements could provide a clearer understanding of service demand and the distribution of GCL activities.
+Relevant information, including scheduled working hours, is populated automatically. Students primarily need to enter activity descriptions and confirm actual working times.
 
-## 7.4 Current limitations in KPI adoption
+Supervisors review and approve or reject reports through Power Apps.
 
-Although the current data structure supports these calculations, supervisors have not yet approved a standardized KPI reporting framework or dashboard.
+Scheduled automation also supports reminders for missing activity descriptions and the generation of official working report documents from approved information.
 
-Management decisions continue to rely primarily on supervisory experience and practical judgment.
+The original working report Excel documents remain in use by other departments, including HR, and are populated through automated processing rather than manual GCL staff entry.
 
-The current achievement is therefore the establishment of the data infrastructure required for future measurement, rather than the implementation of a complete data-driven management process.
+### 5.3 Reservation Management
 
-## 7.5 Proposed reporting development
+External visitors submit reservations through a dedicated website hosted on Vercel.
 
-Potential next steps include:
+The portal transfers information through an HTTP endpoint to Power Automate, which processes and records the information in the operational data environment.
 
-1. Establishing standardized monthly operational reports.
-2. Developing a KPI dashboard for supervisors.
-3. Comparing operational indicators across semesters.
-4. Evaluating workload distribution.
-5. Analyzing reservation demand by location and weekday.
-6. Monitoring language support requirements.
-7. Evaluating event activity and utilization.
+Supervisors manage requests through Power Apps, including:
 
-These developments could progressively strengthen the use of operational information in planning and resource allocation.
+- Approval and rejection.
+- Student staff assignment and reassignment.
+- Cancellation and rescheduling.
+- Reservation status management.
 
-# 8. System Sustainability and Knowledge Management
+Status changes trigger automated email notifications to external requestors.
 
-## 8.1 Technical documentation
+This design removes the need for external visitors to directly edit internal reservation workbooks.
 
-The platform's processes, automation flows, and supporting scripts have been documented.
+### 5.4 Events and Staff Management
 
-A public GitHub repository provides technical reference materials, including Power Automate workflows, Office Scripts, data structures, and implementation documentation.
+Supervisors can manage staff records and event information through the application.
 
-The repository does not contain GCL personal information or operational records.
+Event management includes dates, times, locations, descriptions, status information, and associated media folders.
 
-The documentation is intended to allow technically capable personnel to understand and reproduce the system without depending exclusively on undocumented knowledge.
+Student staff can view upcoming events and maintain personal profile information.
 
-## 8.2 Alternative implementation
+### 5.5 Multilingual Interface
 
-A separate Flutter implementation has been developed as a contingency project.
+The Power Apps interface uses Microsoft's translation service to localize the interface according to individual language settings.
 
-Its purpose is to provide an alternative implementation if the Microsoft ecosystem becomes unavailable or unsuitable.
+This supports the participation of Japanese and international student staff.
 
-The project includes a Dockerfile, workflow documentation, data schemas, and technical instructions.
+The quantitative impact of localization has not yet been evaluated.
 
-However, the Flutter implementation is not currently deployed or used in daily GCL operations.
+## 6. Implementation and Operational Results
 
-The current platform remains dependent on Microsoft services and their associated licensing.
+The platform was progressively introduced from September 2026.
 
-## 8.3 Training and knowledge transfer
+By December 2026, all eighteen GCL personnel were using it as their main internal operational interface.
 
-A PowerPoint training document has been prepared to explain the administrative procedures for supervisors and student staff.
+Implementation initially relied on practical use. A step-by-step PowerPoint training document for supervisors and student staff has been prepared and is awaiting approval.
 
-The material includes step-by-step instructions for the main operational processes and is pending approval.
+Minor improvements to student-facing information presentation were implemented following feedback.
 
-Continued documentation and knowledge transfer are important to support future staff transitions and system maintenance.
+All three supervisors explicitly reported improvements in their work, particularly:
 
-# 9. Future Development Opportunities
+- Easier access to and presentation of information.
+- Reduced manual information entry.
+- More standardized official documentation.
+- Faster administrative management.
 
-The current platform establishes a foundation for further digital and analytical development.
+### 6.1 Working Reports
 
-The following areas represent potential opportunities rather than currently approved requirements.
+- Approximately fourteen reports per student per month.
+- Approximately 210 reports per month across fifteen students, calculated from the individual estimate.
+- Less than one minute for an individual daily report submission in observed usage.
+- Automatic population of relevant working-hour information.
 
-## 9.1 Operational dashboards
+![alt text](image-3.png)
+_Figure 3. Automated working information and report management._
 
-A standardized dashboard could provide supervisors with an overview of:
+### 6.2 Reservations
 
-- Working hours.
-- Working days.
-- Staff availability.
-- Schedule fulfillment.
-- Reservation volume.
-- Reservation status distribution.
-- Event activity.
-- Location-based utilization.
+Approximately thirty reservations were recorded through the new system between September and November 2026.
 
-## 9.2 Historical comparisons
+Supervisors can review the entire reservation list, including assignments and statuses, in less than fifteen minutes.
 
-Continuous structured data collection could support comparisons across:
+External requestors also receive automated status update emails.
+![alt text](image-4.png)
+_Figure 4. Website reservation screen ._
 
-- Academic semesters.
-- Academic years.
-- Different operational periods.
-- Potentially, different university campuses.
+![alt text](image-5.png)
+_Figure 3. Automated working information and report management._
 
-These comparisons could help identify changes in demand, staffing requirements, and service utilization.
+### 6.3 Information Reliability
 
-## 9.3 Workload analysis
+Since implementation, there have been no reported data loss incidents, restoration operations, incorrectly formatted submissions, unauthorized direct modifications of underlying operational data, or system downtime.
 
-Staffing data could be used to examine workload distribution and support the allocation of responsibilities between Japanese and international student staff.
+Daily backup processes and additional SharePoint backup records are in place.
 
-## 9.4 AI-assisted reporting
+These findings represent operational observations. Formal independent uptime monitoring and historical incident comparisons have not been established.
 
-Future integration with large language models could support the preparation of operational summaries and reports based on structured data.
+Historical task-completion times were not systematically recorded, so a percentage reduction in administrative workload cannot currently be established.
 
-Potential applications include:
+## 7. Technical Sustainability and Documentation
 
-- Automated monthly report drafting.
-- Summarization of operational trends.
-- Identification of unusual changes in service demand.
-- Preparation of administrative documents.
+Technical documentation has been organized in a public GitHub repository: https://github.com/t48189588-del/gcl_personnel
 
-Any such integration would require appropriate validation, data protection measures, and human review.
+The repository includes:
 
-## 9.5 Content generation and external communication
+- Power Automate workflow documentation.
+- Office Scripts and data structures.
+- Operational process specifications.
+- Bilingual animated workflow presentations.
+- Environment setup and deployment instructions.
+- A separate Flutter contingency implementation.
+- Technical reproduction documentation.
 
-Further development could explore the generation of documents and visual materials for external communication.
+The active production system remains dependent on Microsoft 365 services and associated licensing, together with the Vercel-hosted reservation portal.
 
-Potential integrations include communication and publishing platforms such as Outlook and Instagram.
+A separate Flutter application has been developed as an alternative implementation if the Microsoft ecosystem becomes unsuitable. It is not used in daily GCL operations.
 
-These functions would require separate approval, access controls, and review procedures before operational adoption.
+The documentation and alternative implementation are intended to facilitate future maintenance, technical understanding, and potential migration.
 
-## 9.6 Institutional expansion
+![alt text](image-7.png)
+_Figure 4. Technical documentation and workflow visualization._
 
-The standardized information architecture and documented workflows may provide a reference model for other university departments or campuses.
+![alt text](image-8.png)
+_Figure 5. workflow visualization._
 
-Any expansion would require an assessment of local administrative requirements, licensing, data governance, and operational responsibilities.
+## 8. Future Development Opportunities
 
-# 10. Conclusion
+The standardized information environment provides opportunities for further operational analysis.
 
-The digital transformation of the Global Communication Lounge has established a more integrated and structured approach to operational information management.
+Potential reporting areas include:
 
-The transition from independent manually maintained Excel workbooks to a centralized platform has changed how working schedules, working reports, and reservations are submitted, reviewed, and managed.
+- Scheduled versus actual working hours.
+- Staff workload distribution.
+- Reservation demand and approval patterns.
+- Cancellation and rescheduling trends.
+- Activity and event utilization.
+- Language support requirements.
 
-The recovery and standardization of 4,027 historical operational records also established a consolidated reference for understanding GCL activities between April 2025 and July 2026.
+For example, historical reservation information could support analysis of demand by time and location, helping supervisors consider staff allocation.
 
-The current system supports all 18 GCL staff members and integrates application-based management, automated information processing, external reservation submission, structured data storage, and daily backup operations.
+Other potential developments include monthly report generation, interactive dashboards, and AI-assisted operational reporting.
 
-Operational observations indicate improvements in administrative coordination, information accessibility, and data reliability. Supervisors have reported improvements in their work, while student staff can complete daily report submissions through a process that takes less than one minute.
+The current platform provides the infrastructure for these developments, but a standardized KPI framework and management dashboard have not yet been approved or adopted.
 
-Although quantitative comparisons with the original manual processes are not yet available, the current system provides a more consistent operational framework and makes future performance measurement possible.
+These remain proposals for future consideration.
 
-The next stage of development should focus on establishing standardized KPI reporting, improving operational visualization, and evaluating historical trends.
+## 9. Conclusion
 
-Through continued documentation, structured data collection, and periodic review, the GCL platform can support increasingly systematic operational management and provide a foundation for future institutional improvement.
+The GCL digital operations management project established an integrated platform for working schedules, working reports, reservations, and event-related information.
+
+By connecting application functions, workflow automation, structured records, and external reservation submissions, the project replaced several fragmented manual processes with a more consistent operational environment.
+
+The platform is currently used by all eighteen GCL personnel and has received positive feedback from all three supervisors.
+
+Beyond improving current administrative procedures, the project established a foundation for future operational reporting, historical comparisons, and more structured management decisions.
+
+Continued development should focus on system maintenance, standardized reporting requirements, and gradual expansion of analytical capabilities in consultation with GCL supervisors.
 
 ---
 
-# Acknowledgment and Project Responsibility
-
-The analysis, historical data recovery, process standardization, system architecture, and platform implementation described in this report were undertaken by **[Full Name]**, **[Project Position / Student Status]**.
-
-The development was carried out in coordination with GCL supervisors, with the objective of improving operational information management and establishing a sustainable digital framework for future GCL activities.
-
-The continued use, review, and development of this framework will depend on institutional oversight and cooperation among supervisors and student staff.
-
----
-
-**End of report.**
-
+Project Developer: [Name]  
+Kyushu Institute of Technology – Iizuka Campus  
+Reporting reference date: December 2026

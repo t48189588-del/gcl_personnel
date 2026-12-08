@@ -279,6 +279,7 @@ function main(workbook: ExcelScript.Workbook, reiwaYear: number, monthNumber: nu
 ```
 
 ## Filling working reports 
+Script from Power apps information to working reports excel export
 ```
 interface ScheduleItem {
   date?: string;
