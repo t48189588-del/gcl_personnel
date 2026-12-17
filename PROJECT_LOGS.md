@@ -1,0 +1,111 @@
+# GCL Personnel Complete Git Edit Logs
+
+Below is the complete chronological commit and edit history for the gcl_personnel repository:
+
+- **cd36f68** (2026-12-08) - Adding documentation for the year final report and project case information
+- **2a66d95** (2026-12-07) - Added documentation and base information for report
+- **6af8ca2** (2026-12-01) - Merge pull request #1 from t48189588-del/fix/japanese-translation
+- **43f627b** (2026-12-01) - Fix: Japanese text
+- **cd37804** (2026-11-30) - Adding references in Readme.md creating the master prompt to pass to chatgpt and antigravity to properly build/add other flows in the future
+- **794858a** (2026-11-30) - modifying publish.sh script to include documentation animations htmls pages
+- **87a5433** (2026-11-30) - Update officeScript and process_blueprints documentation: adjust range references and enhance reservation flowchart
+- **79ddf60** (2026-11-30) - Add working schedule documentation for Workflows: Monthly Availability Management, Reservations and working reports
+- **d903484** (2026-11-11) - Refactor PowerApps formulas for improved readability and performance; added month selector options and enhanced scheduling logic.
+- **cbe3605** (2026-10-26) - Enhance reservation workflow documentation: detail Power Automate process, update availability retrieval flow, and improve clarity of booking steps
+- **b41a74c** (2026-10-26) - Add documentation for GCL, including purpose, activities, and office scripts
+- **f8de7ec** (2026-10-26) - Update README: add logs for October 23 and 26, 2026, detailing calendar view addition and final review presentation
+- **bfad4c9** (2026-10-26) - Update README: add Version 2 AI prompt for department MVP with detailed requirements and implementation priorities
+- **b1d2e75** (2026-10-23) - Add initial README with project overview, logs, and AI prompt for personnel directory MVP
+- **ab37c93** (2026-10-23) - Update README and documentation: add new entries for October 7 and 16, 2026; create data tables for working schedules, reports, reservations, and activities; enhance process blueprints with new flowcharts; update translations for clarity
+- **478cbfd** (2026-10-04) - Update README: add new entries for September 30 and October 1, 2026, detailing changes to reservation page and scheduling processes
+- **c451295** (2026-09-29) - Refactor department handling: update department assignment to use selectedDepartment and remove commented-out option
+- **a793588** (2026-09-29) - Enhance booking form: add department selection dropdown and update validation logic; update analysis options to exclude build and platform directories; bump package versions in pubspec.lock
+- **48fde38** (2026-09-14) - Update README and scripts: enhance working reports, add Excel script for tabular presentation, and configure analyzer exclusions
+- **ad58c86** (2026-09-09) - adding documentation
+- **6f43a1f** (2026-09-04) - Update README: enhance formatting, add testing instructions, and improve clarity
+- **5b33c4f** (2026-08-31) - Merge branch 'main' of https://github.com/t48189588-del/gcl_personnel
+- **257f463** (2026-08-31) - Update documentation: add working report image and enhance translations
+- **c2c7670** (2026-08-24) - Update README with Docker installation instructions
+- **b3e633e** (2026-08-24) - for vercel to pull information from env variables not local .env file
+- **a7e47b6** (2026-08-24) - fixing issues japanese staff classification, single sharepoint list call per web opening
+- **24df113** (2026-08-22) - updating reservation screen and readme logs
+- **1ae4469** (2026-08-20) - Refactor booking form to simplify dynamic country radio layout and remove commented-out language selection code
+- **f611dff** (2026-08-16) - Update user guide with scheduling screen images and add Vercel reservation website configuration
+- **b7d41b7** (2026-08-16) - Refactor booking API and update project configuration for Vercel deployment
+- **97b5161** (2026-08-15) - Update README.md
+- **9568afa** (2026-08-12) - Merge branch 'main' of https://github.com/t48189588-del/gcl_personnel
+- **a7adbb2** (2026-08-12) - updating readme log
+- **00fba25** (2026-08-12) - publishing reservation website to work locally (.env) and online (vercel secrets)
+- **f4eafe7** (2026-08-12) - preparing for vercel deployment
+- **feffeee** (2026-08-12) - minor fix to proper .env file
+- **045674d** (2026-08-09) - Remove unnecessary bash code block from publish script and comment out assets section in pubspec.yaml
+- **ac7ef7a** (2026-08-09) - Refactor publish script for improved error handling and deployment clarity
+- **a7e08a8** (2026-08-08) - Merge branch 'main' of https://github.com/t48189588-del/gcl_personnel
+- **d720a5c** (2026-08-08) - Update README to clarify public website sections for Power apps and Flutter
+- **7b6555d** (2026-08-06) - updating publish script
+- **f12eac2** (2026-08-06) - for publishing flutter testing website
+- **e3f0307** (2026-08-06) - adding logs and documentation purposes
+- **77e46ce** (2026-08-06) - for documentation purposes
+- **46be19a** (2026-08-06) - Adding japanese support and people count
+- **1959934** (2026-08-06) - Updating documentation
+- **21a0304** (2026-08-03) - Adding script for publishing to github pages (gh-pages branch)
+- **76409d9** (2026-08-03) - Update documentation and enhance booking form with Japanese support feature
+- **149348b** (2026-08-02) - Update app title and add Japanese support feature in booking form (checkbox)
+- **0e80243** (2026-07-31) - Updating new information
+- **621bae8** (2026-07-29) - Add media files and update documentation with images for schedules and reports
+- **8527f0b** (2026-07-29) - adding excel scripts
+- **52f2474** (2026-07-13) - Add script to export Excel data to SharePoint List
+- **6d5a51e** (2026-06-24) - Merge branch 'main' of https://github.com/t48189588-del/gcl_personnel
+- **f6924c7** (2026-06-24) - update README.md with recent presentation dates and details for GCL staff system
+- **4bca88d** (2026-06-18) - updating project logs
+- **17eb4f4** (2026-06-10) - removing auxiliary files (data cleaning and local testing...)
+- **472f6d3** (2026-06-08) -  adding features  - showing country selection  - adding department, grade and purpose "other" field
+- **d0103f4** (2026-06-07) - chore: update deployment assets and refresh Flutter web build files
+- **c112dfa** (2026-06-07) - updating setup and readme.md file for better configuration
+- **0e2f90e** (2026-06-07) - adding useful extension for creating docker (github codespace mainly)
+- **ce8f40e** (2026-06-07) - making dockerfile for easy dependencies installation
+- **038b18d** (2026-06-07) - chore: update package versions and add .env to .gitignore
+- **7007748** (2026-06-06) - feat: enhance booking system with categorized staff preferences and improved slot counting
+- **248bfd6** (2026-06-05) - Merge branch 'main' of https://github.com/t48189588-del/gcl_personnel
+- **54425d5** (2026-06-05) - Adding information pushing from flutter to sharepoint
+- **08cd9f5** (2026-06-03) - feat: implement notice board and bento schedule in junior dashboard and add navigation rail/bottom destinations to senior dashboard with updated localization keys.
+- **fa1df07** (2026-06-03) - Fix project structure: track parent gcl and child app correctly
+- **689d8e1** (2026-06-03) - updating documentation
+- **5dac9b4** (2026-06-02) - added reservation page calendar and form pull data from sharepoint
+- **2463496** (2026-06-02) - updating devcontainer to fix issues with the github codespace
+- **832501a** (2026-06-02) - fixing issues with github container creation
+- **70ec03f** (2026-06-02) - minor fixes dart version limitations added vscode for building web UI whe building from github codespace
+- **74d483b** (2026-06-02) - update flutter version to match SDK environment
+- **7cc435f** (2026-06-02) - updated documentation for muli devices testing (github, mac, linux or windows)
+- **2584c05** (2026-06-02) - updating logging creating files for mobility of easy of program mobility
+- **d00bc30** (2026-06-02) - making sharepoint form/calendar
+- **69d7ae3** (2026-06-01) - Merge branch 'main' of https://github.com/t48189588-del/gcl_personnel
+- **ab250e0** (2026-06-01) - local testing improving on UI functionalities
+- **8492389** (2026-06-01) - blueprint documentation
+- **c5c0a41** (2026-06-01) - updating documentation
+- **221148e** (2026-05-25) - Documentation about flutter project
+- **5fe9e99** (2026-05-25) - documentation for building the web page files for github pages from the flutter project
+- **ffac84c** (2026-05-23) - presentation made to hatsuda and sugawara, base for implementation
+- **1d04f87** (2026-05-21) - data cleaning script (working schedules availability and approved)
+- **584bf49** (2026-05-20) - notes after hatsuda-san and sugawara-san meeting
+- **2199803** (2026-05-20) - Updating documentation
+- **394bd33** (2026-05-20) - Fixing meeting blocks (hour) issues
+- **52c3de0** (2026-05-19) - feat: add chart visualization dashboard, external meeting request system, and fl_chart dependency
+- **c766301** (2026-05-18) - Merge branch 'main' of https://github.com/t48189588-del/gcl_personnel
+- **5921d1f** (2026-05-18) - issues to be worked
+- **b917922** (2026-05-17) - changes for having the flutter web online
+- **ce89f82** (2026-05-16) - Merge branch 'main' of https://github.com/t48189588-del/gcl_personnel
+- **7ef7a86** (2026-05-16) - minor language and logging adjustments
+- **68710b4** (2026-05-16) - proposal documentation and images
+- **ef1dc0b** (2026-05-16) - Update README.md
+- **ac73908** (2026-05-16) - Update README.md
+- **b189844** (2026-05-12) - feat: add proposal document and QR code for portfolio access
+- **b83f1a1** (2026-05-12) - feat: internationalize senior dashboard strings and format dates based on locale
+- **8668abb** (2026-04-28) - feat: expand profile fields, update event model, and add bulk export functionality
+- **8bcf4cc** (2026-04-27) - feat: implement working reports system, X social metrics placeholder, and additional profile fields with full localization support
+- **55500f7** (2026-04-23) - Added youtube and instagrama scrapping functionality PENDING testing
+- **4cc55b7** (2026-04-22) - Fix minor presentation information
+- **8c31a39** (2026-04-20) - fixed minor features - junior dashboard, choosing online, person, both availability - Readme.md added SNS information and better developed dashboards functionalities
+- **d08393a** (2026-04-18) - feat: implement role-based dashboards, localization, and data management services for personnel tracking
+- **b40e5ff** (2026-04-16) - feat: update README with detailed project prompts and module specifications
+- **8497ff3** (2026-04-15) - feat: initialize new Flutter project structure with platform-specific configurations and assets

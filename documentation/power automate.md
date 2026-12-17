@@ -9,7 +9,10 @@ This documents will document all the workflows currenly working for the GCL powe
 >fields for the formulas depend on the JSON and data structure related to your programming.
 
 >[!Note]
->All formulas with `@` at the beggining, are to be plase in power automate expresion 
+>All formulas with `@` at the beggining, are to be plase in power automate expresion <br>
+>New month data has id = null <br>
+>Power apps JSON pushes data in UTC+9 format
+
 ## Flows
 - fillWorkReports (power apps trigger)
 - grouing Schedules (recurrence trigger)
@@ -109,163 +112,83 @@ flowchart TD
     click D href "https://learn.microsoft.com/ja-jp/connectors/excelonlinebusiness/#list-rows-present-in-a-table" "Reading working schedule"
     click b1 href "https://learn.microsoft.com/ja-jp/connectors/excelonlinebusiness/#update-a-row" "Reading working schedule"
 ```
-## grouping working schedules
-### option 1
+
+## Senior_staff_flow
 ```mermaid
+
 flowchart TD
+    A["Power Apps request"] --> B["Switch: process"]
+    B -->|workingSchedules| C["Parse JSON"]
+    B -->|Other| X["Other process"]
 
-    Trigger["
-        <b style='margin:0;'>⚡ Trigger</b>
-        <hr style='margin: 4px 0 6px 0;'/>
-        <table style='margin: 0; border-collapse: collapse; width: 100%;'>
-          <tr>
-            <td align='left' style='padding: 2px 6px;'><b>Field</b></td>
-            <td align='left' style='padding: 2px 6px;'><b>Type</b></td>
-          </tr>
-          <tr>
-            <td align='left' style='padding: 2px 6px; border-top: 1px solid #ddd;'>name</td>
-            <td style='padding: 2px 6px; border-top: 1px solid #ddd;'><code>string</code></td>
-          </tr>
-          <tr>
-            <td align='left' style='padding: 2px 6px; border-top: 1px solid #ddd;'>custNumber</td>
-            <td style='padding: 2px 6px; border-top: 1px solid #ddd;'><code>string</code></td>
-          </tr>
-          <tr>
-            <td align='left' style='padding: 2px 6px; border-top: 1px solid #ddd;'>sector</td>
-            <td style='padding: 2px 6px; border-top: 1px solid #ddd;'><code>string</code></td>
-          </tr>
-        </table>
-    "]:::actionNode
+    C --> D["List rows present in Excel<br/>OData: date eq requestedDate"]
 
-    Action_1["
-        <b style='margin:0;'>📋 Action_1</b>
-        <hr style='margin: 4px 0 6px 0;'/>
-        <table style='margin: 0; border-collapse: collapse; width: 100%;'>
-          <tr>
-            <td align='left' style='padding: 2px 6px;'><b>Field</b></td>
-            <td align='left' style='padding: 2px 6px;'><b>Type</b></td>
-          </tr>
-          <tr>
-            <td align='left' style='padding: 2px 6px; border-top: 1px solid #ddd;'>orderNumber</td>
-            <td style='padding: 2px 6px; border-top: 1px solid #ddd;'><code>int</code></td>
-          </tr>
-          <tr>
-            <td align='left' style='padding: 2px 6px; border-top: 1px solid #ddd;'>deliveryAddress</td>
-            <td style='padding: 2px 6px; border-top: 1px solid #ddd;'><code>string</code></td>
-          </tr>
-        </table>
-    "]:::actionNode
-
-    LINE_ITEM["
-        <b style='margin:0;'>📦 LINE-ITEM</b>
-        <hr style='margin: 4px 0 6px 0;'/>
-        <table style='margin: 0; border-collapse: collapse; width: 100%;'>
-          <tr>
-            <td align='left' style='padding: 2px 6px;'><b>Field</b></td>
-            <td align='left' style='padding: 2px 6px;'><b>Type</b></td>
-          </tr>
-          <tr>
-            <td align='left' style='padding: 2px 6px; border-top: 1px solid #ddd;'>productCode</td>
-            <td style='padding: 2px 6px; border-top: 1px solid #ddd;'><code>string</code></td>
-          </tr>
-          <tr>
-            <td align='left' style='padding: 2px 6px; border-top: 1px solid #ddd;'>quantity</td>
-            <td style='padding: 2px 6px; border-top: 1px solid #ddd;'><code>int</code></td>
-          </tr>
-          <tr>
-            <td align='left' style='padding: 2px 6px; border-top: 1px solid #ddd;'>pricePerUnit</td>
-            <td style='padding: 2px 6px; border-top: 1px solid #ddd;'><code>float</code></td>
-          </tr>
-        </table>
-    "]:::actionNode
-
-    Trigger -- "places" --> Action_1
-    Action_1 -- "contains" --> LINE_ITEM
+    D --> F{"JSON id is null?"}
+    subgraph loop1["Apply to each<br/>Parse JSON body"]
+    F -->|Yes| G["Add a row into Excel"]
+    F -->|No| H["Filter array<br/>Excel: Id"]
+    
+    subgraph loop2["Apply to each<br>For excel filter arrays"]
+		    H --> I{"Matching Excel row?"}
+		    I -->|No| J["Exception handling"]
+		    I -->|Yes| C1
+		    C1 --> D1{"Intervals overlap?"}
+		
+		    D1-->|No| E1["No change / exception"]
+		    D1 -->|Yes| F1{"Start and end both equal?"}
+		
+		    F1 -->|Yes| G1["Exact match: Update row"]
+		    F1 -->|No| H1{"partial match: 
+Start OR End match ?"}
+		
+		    H1 -->|Yes| I1["Update existing row"] --> I11["Add new row"]-->T
+		    H1 -->|No| J1["Update existing row"]-->J11["Add new row- JSON data"]  --> J12["Add new row - remaining"]--> T
+		end    
+	end 
+	
+	H & F -.->|data| C1
+	C1["Calculate overlap conditions"]
+    G --> T["End"]
 ```
-### option 2
-```mermaid
-erDiagram
-    Trigger ||--o{ Action_1 : places
-    Trigger {
-        string name
-        string custNumber
-        string sector
-    }
-    Action_1 ||--|{ LINE-ITEM : contains
-    Action_1 {
-        int orderNumber
-        string deliveryAddress
-    }
-    LINE-ITEM {
-        string productCode
-        int quantity
-        float pricePerUnit
-    }
+## partial overlap start or end match 
+update 
+start: `if ([Excel]start = [Json]start, start, min([Excel]start,[JSON]start))`
+<br>end: `if ([Excel]end = [JSON]end, [JSON]start, min([Excel]end, [JSON]end)`
+<br>status: `if ([Excel]end = [JSON]end, [Excel]status, [JSON]status)`
 
+new block
+start: `if([Excel]start = [JSON]start, min([Excel]end,[JSON]end),max([Excel]start, [JSON]start))`
+<br>end: `if([Excel]end = [JSON]end, end, max([Excel]end,[JSON]end))`
+<br>status: `if ([Excel]end = [JSON]end, [JSON]status, [Excel]status)`
+
+## no overlap
+update 
+
+start: no change
+<br>end: `JSON[start]`
+
+new
+
+start: `JSON[start]`
+<br>end: `JSON[end]`
+
+new 2
+
+start: `JSON[end]`
+<br>end: no change 
+
+### power automate formulas
 ```
+formatDateTime(if(equals(items('Apply_to_each_4')?['startDateTime'],items('Apply_to_each_3')['startDateTime']),items('Apply_to_each_3')['startDateTime'],if(less(ticks(items('Apply_to_each_4')?['startDateTime']),ticks(items('Apply_to_each_3')['startDateTime'])),items('Apply_to_each_4')?['startDateTime'],items('Apply_to_each_3')['startDateTime'])),'yyyy-MM-dd HH:mm')
 
-## Excel --> flutter
-```mermaid
-graph TD
-    classDef trigger fill:#ffccd5,stroke:#333,stroke-width:2px,color:#333;
-    classDef action fill:#d0ebff,stroke:#333,stroke-width:1px,color:#333;
-    classDef response fill:#d3f9d8,stroke:#333,stroke-width:2px,color:#333;
 
-    S1["1. When an HTTP request is received<br/>🌐 Trigger by Anyone"]:::trigger
-    S2["2. Get current time<br/>⏱️ Capture UTC Timestamp"]:::action
-    S3["3. Convert time zone<br/>🌍 UTC to UTC+9 Tokyo"]:::action
-    S4["4. List rows present in a table<br/>📊 SharePoint Excel (status eq 'approved')"]:::action
-    S5["5. Select<br/>🔄 Map to Custom JSON"]:::action
-    S6["6. Response<br/>📤 HTTP 200 with JSON Body"]:::response
+formatDateTime(if(equals(items('Apply_to_each_4')?['endDateTime'],items('Apply_to_each_3')['endDateTime']),items('Apply_to_each_3')['startDateTime'],if(less(ticks(items('Apply_to_each_3')['endDateTime']),ticks(items('Apply_to_each_4')?['endDateTime'])),items('Apply_to_each_3')['endDateTime'],items('Apply_to_each_4')?['endDateTime'])),'yyyy-MM-dd HH:mm')
 
-    S1 --> S2 --> S3 --> S4 --> S5 --> S6
+new block 
+
+formatDateTime(if(equals(items('Apply_to_each_4')?['startDateTime'],items('Apply_to_each_3')['startDateTime']),if(less(ticks(items('Apply_to_each_4')?['endDateTime']),ticks(items('Apply_to_each_3')['endDateTime'])),items('Apply_to_each_4')?['endDateTime'],items('Apply_to_each_3')['endDateTime']),if(greater(ticks(items('Apply_to_each_4')?['startDateTime']),ticks(items('Apply_to_each_3')['startDateTime'])),items('Apply_to_each_4')?['startDateTime'],items('Apply_to_each_3')?['startDateTime'])),'yyyy-MM-dd HH:mm')
+
+formatDateTime(if(equals(items('Apply_to_each_4')?['endDateTime'],items('Apply_to_each_3')['endDateTime']),items('Apply_to_each_3')['endDateTime'],if(greater(ticks(items('Apply_to_each_4')?['endDateTime']),ticks(items('Apply_to_each_3')['endDateTime'])),items('Apply_to_each_4')?['endDateTime'],items('Apply_to_each_3')?['endDateTime'])),'yyyy-MM-dd HH:mm')
+
+if(equals(items('Apply_to_each_4')?['endDateTime'],items('Apply_to_each_3')['endDateTime']),items('Apply_to_each_3')['status'],items('Apply_to_each_4')?['status'])
 ```
-Here is the best of both worlds: a clear **Mermaid Flowchart** at the top to give you the exact visual sequence of the actions, followed by a **Reference Table** below it.
-
-Each box in the diagram corresponds directly to a numbered row in the table, allowing you to see the big-picture workflow while keeping all the copy-and-paste details right at your fingertips.
-
----
-
-### Part 1: Visual Action Sequence Diagram
-
-```mermaid
-graph TD
-    classDef trigger fill:#ffccd5,stroke:#333,stroke-width:2px,color:#333;
-    classDef action fill:#d0ebff,stroke:#333,stroke-width:1px,color:#333;
-    classDef response fill:#d3f9d8,stroke:#333,stroke-width:2px,color:#333;
-
-    S1["1. When an HTTP request is received<br/>🌐 Trigger by Anyone"]:::trigger
-    S2["2. Get current time<br/>⏱️ Capture UTC Timestamp"]:::action
-    S3["3. Convert time zone<br/>🌍 UTC to UTC+9 Tokyo"]:::action
-    S4["4. List rows present in a table<br/>📊 SharePoint Excel (status eq 'approved')"]:::action
-    S5["5. Select<br/>🔄 Map to Custom JSON"]:::action
-    S6["6. Response<br/>📤 HTTP 200 with JSON Body"]:::response
-
-    S1 --> S2 --> S3 --> S4 --> S5 --> S6
-
-```
-
----
-
-### Part 2: Configuration & Copy-Paste Reference Table
-
-| Step # & Action Name | Field / Property | Content / Value to Input (Click to Copy) |
-| --- | --- | --- |
-| **1. Trigger**<br><br>`When an HTTP request is received` | **Who Can Trigger** | `Anyone` |
-|  | **HTTP POST URL** | *Auto-generated after first save* |
-|  | **JSON Schema** | `json<br>{<br>  "type": "object",<br>  "properties": {<br>    "exampleField": { "type": "string" }<br>  }<br>}<br>` |
-| **2. Action**<br><br>`Get current time` | *N/A* | *No fields required (automatic)* |
-| **3. Action**<br><br>`Convert time zone` | **Base time** | `text<br>@outputs('Get_current_time')<br>` |
-|  | **Format string** | `text<br>2026-06-15T13:45:30.0000<br>` |
-|  | **Source time zone** | `(UTC) Coordinated Universal Time` |
-|  | **Destination time zone** | `(UTC+09:00) Osaka, Sapporo, Tokyo` |
-| **4. Action**<br><br>`List rows present in a table` | **Location & File** | *Custom user path* |
-|  | **Table** | *Custom user table* |
-|  | **Filter Query** | `text<br>status eq 'approved'<br>` |
-|  | **DateTime Format** | `ISO 8601` |
-| **5. Action**<br><br>`Select` | **From** | `text<br>@body('List_rows_present_in_a_table')?['value']<br>` |
-|  | **Map** | *User custom JSON mapping* |
-| **6. Action**<br><br>`Response` | **Status Code** | `200` |
-|  | **Headers** | **Key:** `Content-Type`<br><br>**Value:** `application/json` |
-|  | **Body** | `text<br>@outputs('Select')<br>` |
-

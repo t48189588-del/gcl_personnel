@@ -6,9 +6,9 @@
 
 特に、プロジェクトの各段階において、継続的なご指導、ご助言、ご理解をいただいた大人スタッフの皆様に深く御礼申し上げます。開発過程における度重なる調整や変更にも、温かいご理解とご辛抱をいただき、実際の業務に即した改善を進めることができました。皆様からいただいたご意見と信頼は、本システムの実現と導入において大きな支えとなりました。
 
-また、技術面での検証に協力してくれた学生スタッフにも感謝いたします。Power Automateのワークフローの確認、Flutterアプリケーションの動作検証、GitHubとの連携確認に加え、業務フローに関する助言や改善提案をいただきました。開発者以外の視点からシステムを確認してもらえたことは、その信頼性と実用性を高めるうえで大変貴重でした。
+また、技術面での検証に協力してくれた<span style="color:cyan">菅原羽奈さん</span>にも感謝いたします。Power Automateのワークフローの確認、Flutterアプリケーションの動作検証、GitHubとの連携確認に加え、業務フローに関する助言や改善提案をいただきました。開発者以外の視点からシステムを確認してもらえたことは、その信頼性と実用性を高めるうえで大変貴重でした。
 
-さらに、技術文書や操作ガイドの日本語翻訳に協力してくれた学生スタッフにも、心より感謝申し上げます。その協力により、日本人学生スタッフにとっても技術情報や操作手順が理解しやすくなり、チーム全体での情報共有とシステムの円滑な利用につながりました。
+さらに、技術文書や操作ガイドの日本語翻訳に協力してくれた<span style="color:cyan">岩田知大さん</span>にも、心より感謝申し上げます。その協力により、日本人学生スタッフにとっても技術情報や操作手順が理解しやすくなり、チーム全体での情報共有とシステムの円滑な利用につながりました。
 
 最後に、日々の業務の中で本システムを実際に利用し、改善に向けた意見やフィードバックを寄せてくださったGCLの皆様に、改めて感謝申し上げます。皆様の協力なくして、本プロジェクトを現在の形に実現することはできませんでした。
 
@@ -16,13 +16,13 @@
 
 # Acknowledgements
 
-I would like to express my sincere gratitude to all GCL supervisors and student staff members for their invaluable support and cooperation throughout the planning, development, implementation, and operation of this project.
+I would like to express my sincere gratitude to all GCL main staff and student staff members for their invaluable support and cooperation throughout the planning, development, implementation, and operation of this project.
 
 First, I am deeply grateful to the supervisors for their continuous guidance, advice, understanding, and patience throughout the project. Their willingness to accommodate repeated adjustments and improvements during development made it possible to align the system with actual operational requirements. Their feedback and trust were essential to bringing this initiative into practice.
 
-I would also like to thank the student staff member who contributed to the technical verification of the project. Their assistance included reviewing Power Automate workflows, testing the Flutter applications, checking GitHub integration, and providing valuable suggestions regarding workflow design and improvement. Having the system reviewed from a perspective beyond that of its original developer was particularly valuable in improving its reliability and practical usability.
+I would also like to thank  <span style="color:cyan">菅原羽奈-san</span> who contributed to the technical verification of the project. Their assistance included reviewing Power Automate workflows, testing the Flutter applications, checking GitHub integration, and providing valuable suggestions regarding workflow design and improvement. Having the system reviewed from a perspective beyond that of its original developer was particularly valuable in improving its reliability and practical usability.
 
-My sincere appreciation also goes to the student staff member who assisted with translating the technical documentation and user guides into Japanese. This contribution made technical information and operational procedures more accessible to Japanese-speaking students, supporting better knowledge sharing and smoother system adoption across the team.
+My sincere appreciation also goes to <span style="color:cyan">岩田知大-san</span> who assisted with translating the technical documentation and user guides into Japanese. This contribution made technical information and operational procedures more accessible to Japanese-speaking students, supporting better knowledge sharing and smoother system adoption across the team.
 
 Finally, I would like to thank all GCL members who have used the system in their daily activities and shared feedback for its continued improvement. Their cooperation and willingness to adapt to the new platform have been fundamental to the project's progress.
 
@@ -38,8 +38,8 @@ Finally, I would like to thank all GCL members who have used the system in their
 報告対象期間：2026年4月～12月  
 システム導入開始：2026年9月
 
-報告者：[氏名]  
-所属：[学部・学科等]
+報告者：Kung Kelvin<br>
+所属：Student staff
 
 ---
 
@@ -136,33 +136,14 @@ flowchart TD
     K --> H
 ```
 ![alt text](image.png)
-_Figure 1. Main staff interface within the Power Apps application._
+_図1. Power Appsによる大人スタッフインターフェース_
 
 ![alt text](image-1.png)
-_Figure 2. Student staff interface within the Power Apps application._
+_図2. Power Appsによる学生スタッフインターフェース_
 
 Power Appsを操作画面として使用し、データ処理やファイルへの書き込みはPower AutomateとOffice Scriptsを通じて行う。
 
 これにより、スタッフが内部のデータファイルを直接編集することなく、必要な業務情報を登録・確認できる仕組みを構築した。
-
-### 【スクリーンショット 1：システム全体の画面構成】
-
-**配置場所：** 本節のシステム構成説明の直後。
-
-**撮影対象：**
-
-- Power Appsの大人スタッフ用ホーム画面。
-- Power Appsの学生スタッフ用ホーム画面。
-
-**目的：** 同一アプリケーション内で、利用者の役割に応じた画面が提供されていることを示す。
-
-推奨ファイル名：
-
-`images/01_role_based_application.png`
-
-!ここにPower Appsの大人スタッフ画面と学生スタッフ画面を配置
-
-_図1. Power Appsによる役割別インターフェース_
 
 ## 5. 主な業務機能
 
@@ -258,10 +239,10 @@ _図3. 勤務情報の自動入力と報告管理_
 
 また、予約ステータスの変更に伴う外部利用者へのメール通知も自動化されている。
 ![alt text](image-4.png)
-_Figure 4. Website reservation screen ._
+_図４. 外部予約受付と内部管理の連携_
 
 ![alt text](image-5.png)
-_Figure 3. Automated working information and report management._
+_図５. Power Appsの大人スタッフ用予約一覧。_
 
 ### 6.3 情報管理の信頼性
 
@@ -278,43 +259,6 @@ _Figure 3. Automated working information and report management._
 ただし、これらは運用上の観察結果であり、稼働率の独立した測定や導入前後の障害発生率の比較は行っていない。
 
 また、導入前の作業時間に関する体系的な記録がないため、業務時間の削減率を定量的に示すことはできない。
-
-### 【スクリーンショット 2：勤務報告管理】
-
-**配置場所：** 6.1 勤務報告の直後。
-
-**撮影対象：**
-
-- 学生スタッフ側の勤務報告入力画面。
-- 勤務時間が自動入力されている状態。
-- 大人スタッフ側の勤務報告確認画面。
-
-推奨ファイル名：
-
-`images/02_working_reports.png`
-
-!ここに勤務報告画面を配置
-
-_図2. 勤務情報の自動入力と報告管理_
-
-### 【スクリーンショット 3：予約管理】
-
-**配置場所：** 6.2 予約管理の直後。
-
-**撮影対象：**
-
-- 外部予約サイトの予約フォーム。
-- Power Appsの大人スタッフ用予約一覧。
-
-可能であれば、外部サイトと内部管理画面を並べて配置する。
-
-推奨ファイル名：
-
-`images/03_reservation_management.png`
-
-!ここに外部予約サイトと内部管理画面を配置
-
-_図3. 外部予約受付と内部管理の連携_
 
 ## 7. 技術的な継続性とドキュメント整備
 
