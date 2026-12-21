@@ -1,14 +1,12 @@
->[!Warning]
->Document should be less than 7 pages
 # 謝辞
 
 本プロジェクトの企画、開発、導入および運用にあたり、多大なるご支援とご協力をいただいたGCLの大人スタッフならびに学生スタッフの皆様に、心より感謝申し上げます。
 
 特に、プロジェクトの各段階において、継続的なご指導、ご助言、ご理解をいただいた大人スタッフの皆様に深く御礼申し上げます。開発過程における度重なる調整や変更にも、温かいご理解とご辛抱をいただき、実際の業務に即した改善を進めることができました。皆様からいただいたご意見と信頼は、本システムの実現と導入において大きな支えとなりました。
 
-また、技術面での検証に協力してくれた<span style="color:cyan">菅原羽奈さん</span>にも感謝いたします。Power Automateのワークフローの確認、Flutterアプリケーションの動作検証、GitHubとの連携確認に加え、業務フローに関する助言や改善提案をいただきました。開発者以外の視点からシステムを確認してもらえたことは、その信頼性と実用性を高めるうえで大変貴重でした。
+また、技術面での検証に協力してくれた<span style="color:cyan">〇〇さん</span>にも感謝いたします。Power Automateのワークフローの確認、Flutterアプリケーションの動作検証、GitHubとの連携確認に加え、業務フローに関する助言や改善提案をいただきました。開発者以外の視点からシステムを確認してもらえたことは、その信頼性と実用性を高めるうえで大変貴重でした。
 
-さらに、技術文書や操作ガイドの日本語翻訳に協力してくれた<span style="color:cyan">岩田知大さん</span>にも、心より感謝申し上げます。その協力により、日本人学生スタッフにとっても技術情報や操作手順が理解しやすくなり、チーム全体での情報共有とシステムの円滑な利用につながりました。
+さらに、技術文書や操作ガイドの日本語翻訳に協力してくれた<span style="color:cyan">〇〇さん</span>にも、心より感謝申し上げます。その協力により、日本人学生スタッフにとっても技術情報や操作手順が理解しやすくなり、チーム全体での情報共有とシステムの円滑な利用につながりました。
 
 最後に、日々の業務の中で本システムを実際に利用し、改善に向けた意見やフィードバックを寄せてくださったGCLの皆様に、改めて感謝申し上げます。皆様の協力なくして、本プロジェクトを現在の形に実現することはできませんでした。
 
@@ -20,9 +18,9 @@ I would like to express my sincere gratitude to all GCL main staff and student s
 
 First, I am deeply grateful to the supervisors for their continuous guidance, advice, understanding, and patience throughout the project. Their willingness to accommodate repeated adjustments and improvements during development made it possible to align the system with actual operational requirements. Their feedback and trust were essential to bringing this initiative into practice.
 
-I would also like to thank  <span style="color:cyan">菅原羽奈-san</span> who contributed to the technical verification of the project. Their assistance included reviewing Power Automate workflows, testing the Flutter applications, checking GitHub integration, and providing valuable suggestions regarding workflow design and improvement. Having the system reviewed from a perspective beyond that of its original developer was particularly valuable in improving its reliability and practical usability.
+I would also like to thank  <span style="color:cyan">〇〇-san</span> who contributed to the technical verification of the project. Their assistance included reviewing Power Automate workflows, testing the Flutter applications, checking GitHub integration, and providing valuable suggestions regarding workflow design and improvement. Having the system reviewed from a perspective beyond that of its original developer was particularly valuable in improving its reliability and practical usability.
 
-My sincere appreciation also goes to <span style="color:cyan">岩田知大-san</span> who assisted with translating the technical documentation and user guides into Japanese. This contribution made technical information and operational procedures more accessible to Japanese-speaking students, supporting better knowledge sharing and smoother system adoption across the team.
+My sincere appreciation also goes to <span style="color:cyan">〇〇-san</span> who assisted with translating the technical documentation and user guides into Japanese. This contribution made technical information and operational procedures more accessible to Japanese-speaking students, supporting better knowledge sharing and smoother system adoption across the team.
 
 Finally, I would like to thank all GCL members who have used the system in their daily activities and shared feedback for its continued improvement. Their cooperation and willingness to adapt to the new platform have been fundamental to the project's progress.
 
@@ -36,9 +34,9 @@ Finally, I would like to thank all GCL members who have used the system in their
 **グローバルコミュニケーションラウンジ（GCL）**
 
 報告対象期間：2026年4月～12月  
-システム導入開始：2026年9月
+システム導入開始：2026年9月～12月
 
-報告者：Kung Kelvin<br>
+報告者：XXXXXXX<br>
 所属：Student staff
 
 ---
@@ -612,6 +610,6 @@ Continued development should focus on system maintenance, standardized reporting
 
 ---
 
-Project Developer: [Name]  
+XXXXX  
 Kyushu Institute of Technology – Iizuka Campus  
 Reporting reference date: December 2026

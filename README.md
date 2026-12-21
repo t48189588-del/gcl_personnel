@@ -40,7 +40,27 @@ Currently all information is hosted in excel files in teams groups
 ## Project Tree
 - [documentation](./documentation/): To find all the codes and logs related to the general GCL project
 - [web reservation for external users](./sharepoint_reservation_app/): the template to for building the external reservation website
-- 
+- [realTime availability for 65in-TV](./realTime_what_are_we_doing_app/): Stll in development!
+
+## 2027 projects 
+
+|Category|Proposal 01 — Operational Analytics|Proposal 02 — Smart Information Display|Proposal 03 — Digital Twin|
+|---|---|---|---|
+|Full title|GCL Operational Analytics & Automated Reporting System|GCL Smart Information Display & Availability Platform|GCL Digital Twin & Spatial Reconstruction|
+|Difficulty|Medium|Medium|High–Very High|
+|Estimated timeline|5–10 weeks|4–8 weeks|8–16 weeks (initial prototype)|
+|Main objective|Automate departmental statistics and six-month reporting.|Transform the 65-inch TV into a dynamic information and availability display.|Create a realistic, measurable 3D representation of the GCL interior.|
+|Description|Develop an analytics platform that collects existing operational records and generates departmental statistics, visual dashboards, historical comparisons, and downloadable reports. Cover activities, reservations, visitors, staffing, and facility usage.|Develop an internet-accessible web application that automatically displays GCL information, available staff, facilities, equipment, resources, and upcoming activities. Replace the existing manually updated image slideshow with a live information interface.|Reconstruct the GCL interior using 3D Gaussian Splatting and complementary geometric modeling. Enable remote exploration, spatial measurement, furniture identification, and future integration with 3D software for planning and simulation.|
+|Existing resources|Power Platform, Excel, SharePoint, Vercel, working reports, schedules, reservations, and activity records.|Vercel, Power Platform, existing schedules, reservation records, activity records, and 65-inch TV.|Vercel for hosting; existing GCL floor plans or facility documentation, if available.|
+|Recommended tools|Power BI, Python/Pandas, Chart.js or Recharts.|React / Next.js, REST API, HTML/CSS, SSE or WebSockets, optional mini-PC for TV kiosk operation.|Nerfstudio, COLMAP, Blender, LiDAR scanning, Three.js / WebGL, point-cloud and mesh processing tools.|
+|Expected deliverables|Operational dashboard, six-month automated report generator, historical statistics, PDF/Excel exports, data archive.|Public-facing digital signage website, live availability dashboard, automatic data updates, TV kiosk configuration.|Photorealistic Gaussian Splat, geometrically useful 3D model, measurement validation, interactive web viewer, exportable 3D assets.|
+|Success indicators|Six-month reports generated automatically; statistical results verified against source records.|TV displays current approved information without manually replacing slideshow images.|Complete interactive reconstruction with validated dimensions and exportable geometry.|
+|Additional resources to request|Historical departmental reports, data access permissions, reporting templates, KPI definitions, supervisor approval.|TV model specifications, reliable internet, browser or mini-PC, public information permissions, staff availability update procedure.|LiDAR-capable device, camera, GPU workstation, laser distance meter, storage, access to GCL outside operating hours.|
+|Priority|1 — Immediate|2 — Immediate|3 — Experimental / Long-term|
+|Long-term potential|Departmental performance monitoring and evidence-based decision-making.|Centralized public communication and improved visitor experience.|University-wide facility visualization, renovation planning, spatial simulations, and digital facility management.|
+|AI collaboration prompt|See Prompt.|[See Prompt](./realTime_what_are_we_doing_app/readme.md#ai-prompt).|[See Prompt](./3d_modeling/readme.md#version-1).|
+
+
 ## General information
 - profiles
     - Main staff
@@ -462,4 +482,62 @@ Even if the column is not used/called by the user.
     ]
   }
 }
+```
+
+## Ai prompt for dashboard 
+```
+Act as a senior software architect and business intelligence developer.
+
+Help me build an Operational Analytics & Automated Reporting System for the Global Communication Lounge (GCL) at Kyushu Institute of Technology, Japan.
+
+BACKGROUND: GCL currently uses:
+
+- Microsoft Power Platform for operational management.
+- Excel for daily data backups.
+- SharePoint for monthly backups.
+- Vercel-hosted web applications.
+
+Existing operational records include:
+
+- Working schedules.
+- Staff working reports.
+- Facility and room reservations.
+- Departmental activities and events.
+- Staff and student assistant operations.
+
+The department must submit statistical reports every six months.
+
+MAIN OBJECTIVE: Automate the collection and analysis of operational data, generate dashboards, calculate departmental statistics, compare historical reporting periods, and export reports to PDF and Excel.
+
+EXPECTED FEATURES:
+
+1. Overall departmental activity dashboard.
+2. Activity statistics, event categories, and participation.
+3. Reservation statistics, including approved, rejected, and cancelled reservations.
+4. Visitor and facility usage statistics.
+5. Staff and student assistant working statistics.
+6. Historical comparisons between reporting periods.
+7. Automated six-month report generation.
+8. PDF and Excel exports.
+9. Historical data archiving.
+10. Data validation and duplicate detection.
+
+TECHNICAL CONSTRAINTS: Prioritize reuse of the existing Power Platform, Excel, SharePoint, and Vercel infrastructure.
+
+Evaluate Power BI, Python/Pandas, Chart.js, and Recharts where appropriate.
+
+Do not assume all required data is already available. Identify missing fields and recommend the minimum necessary changes to existing data collection.
+
+EXPECTED OUTPUT:
+
+- System architecture.
+- Database and data structures.
+- Recommended KPIs.
+- Integration strategy.
+- Dashboard design.
+- Six-month report structure.
+- Security and backup strategy.
+- Development roadmap and testing procedures.
+
+Help implement the project incrementally. Prioritize maintainability, low operational costs, and usability by non-technical GCL staff.
 ```

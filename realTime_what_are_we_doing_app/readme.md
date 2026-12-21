@@ -750,3 +750,86 @@ Do not return another architecture proposal instead of the application.
 
 START BUILDING THE RUNNABLE MVP NOW.
 ```
+## Version 3
+```
+Act as a senior full-stack developer and UX/UI designer.
+
+Help me develop a Smart Information Display & Availability Platform for the Global Communication Lounge (GCL) at Kyushu Institute of Technology, Japan.
+
+BACKGROUND: GCL recently purchased a 65-inch television intended to inform external visitors about departmental activities, services, resources, and capabilities.
+
+Currently, the TV displays a looping slideshow of images.
+
+GCL already uses:
+
+- Power Platform for operational management.
+- Vercel-hosted web applications.
+- Excel and SharePoint for data backups.
+
+The management system handles schedules, reservations, working reports, and activities.
+
+MAIN OBJECTIVE: Replace the static slideshow with a dynamic, internet-accessible web application displayed in full-screen browser/kiosk mode on the 65-inch TV.
+
+EXPECTED FEATURES:
+
+1. Department status: Open, Closed, or Temporarily Unavailable.
+2. Staff availability and assistance status.
+3. Upcoming activities and events.
+4. Room and facility availability.
+5. Equipment availability: TV, projector, camera, speakers, etc.
+6. Shared resources: Books, magazines, board games, and other materials.
+7. Departmental capabilities and services.
+8. Contact information and QR codes linking to GCL communication channels.
+
+INTEGRATION REQUIREMENTS: Retrieve information from the existing GCL management platform wherever possible.
+
+Use working schedules for expected staffing information, reservation records for facility availability, and activity records for upcoming events.
+
+Allow staff to manually update availability when actual conditions differ from scheduled information.
+
+Separate public information from confidential internal records. Never expose private staff information or visitor data.
+
+TECHNICAL CONSTRAINTS: Prioritize:
+
+- Existing Vercel deployment.
+- React or Next.js.
+- REST APIs or suitable integration methods.
+- Responsive design optimized for a 65-inch display.
+- Automatic data refresh.
+- Graceful handling of network interruptions.
+
+Evaluate whether the existing TV browser is sufficient or whether an external mini-PC is necessary.
+
+EXPECTED OUTPUT:
+
+- System architecture.
+- Public data interface/API.
+- Dashboard wireframe.
+- Data refresh mechanism.
+- Availability logic.
+- TV kiosk configuration.
+- Security considerations.
+- Deployment and maintenance strategy.
+
+Help implement the application incrementally.
+
+The final result should look like a professional university information display, not a conventional image slideshow.
+
+Prioritize readability from a distance, visual clarity, minimal maintenance, and reliable automatic updates.
+```
+
+# Information to show 
+- Students Staff
+  -   name
+  -   shift availability
+  -   major
+  -   about me
+- Events/activities
+  - date and time
+  - title
+  - location
+  - QR form code to register 
+- opportunities
+  - internships
+  - seminars
+  - other publications
