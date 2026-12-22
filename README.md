@@ -58,7 +58,7 @@ Currently all information is hosted in excel files in teams groups
 |Additional resources to request|Historical departmental reports, data access permissions, reporting templates, KPI definitions, supervisor approval.|TV model specifications, reliable internet, browser or mini-PC, public information permissions, staff availability update procedure.|LiDAR-capable device, camera, GPU workstation, laser distance meter, storage, access to GCL outside operating hours.|
 |Priority|1 — Immediate|2 — Immediate|3 — Experimental / Long-term|
 |Long-term potential|Departmental performance monitoring and evidence-based decision-making.|Centralized public communication and improved visitor experience.|University-wide facility visualization, renovation planning, spatial simulations, and digital facility management.|
-|AI collaboration prompt|See Prompt.|[See Prompt](./realTime_what_are_we_doing_app/readme.md#ai-prompt).|[See Prompt](./3d_modeling/readme.md#version-1).|
+|AI collaboration prompt|[See Prompt](#ai-prompt-for-dashboard).|[See Prompt](./realTime_what_are_we_doing_app/readme.md#ai-prompt).|[See Prompt](./3d_modeling/readme.md#version-1).|
 
 
 ## General information
