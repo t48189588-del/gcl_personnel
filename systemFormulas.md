@@ -1,4 +1,5 @@
-# App OnStart property
+# Power apps
+## App OnStart property
 
 ```
 With(
@@ -962,4 +963,27 @@ ClearCollect(
         value: 12
     }
 )
+```
+# Power automate
+
+# Excel
+
+Run inside GCL Data excel book
+## Working schedule
+### Days count
+```excel
+=COUNTA(UNIQUE(CHOOSECOLS(FILTER(テーブル58,テーブル58[staff]=[@ID]),2)))
+```
+### Worked hours
+```excel
+=IFERROR(SUM(CHOOSECOLS(FILTER(テーブル58,(テーブル58[staff]=[@ID])*(テーブル58[year]=YEAR(TODAY()))),11)),0)
+```
+## Working reports
+### report hours
+```excel
+=IFERROR(SUM(CHOOSECOLS(FILTER(テーブル4,(テーブル4[nickname]=[@ID])*(テーブル4[year]=YEAR(TODAY()))),15)),0)
+```
+### submitted reports
+```excel
+=IFERROR(COUNTA(CHOOSECOLS(FILTER(テーブル4,(テーブル4[nickname]=[@ID])*(テーブル4[year]=YEAR(TODAY()))),16)),0)
 ```
