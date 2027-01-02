@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Global Communication Lounge · 3D tour</title>
+<style>
+*{box-sizing:border-box}body{--green:#006b63;--ink:#183733;margin:0;background:#f5f5ef;color:var(--ink);font:15px Arial,Helvetica,sans-serif;overflow:hidden}
+#stage, #tags{position:absolute;inset:0;overflow:hidden}
+#stage{touch-action:none;cursor:grab;background:radial-gradient(ellipse at 50% 40%,#fffef9 0,#eeefe9 88%)}#stage:active{cursor:grabbing}
+canvas{display:block}#tags{pointer-events:none;user-select:none}
+header{position:absolute;top:26px;left:32px;display:flex;align-items:center;gap:14px;pointer-events:none}
+h1{font-size:clamp(18px,2.1vw,30px);margin:0;letter-spacing:-.04em;line-height:1.08}
+p{margin:6px 0 0;font-size:14px;color:#516561;line-height:1.35}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;width:20px;height:20px;flex-shrink:0}
+header svg{height:44px;width:44px;color:var(--green);stroke-width:1.4}
+button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border:0;background:transparent;border-radius:12px;font:600 14px Arial,sans-serif;color:inherit;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+button:hover{background:#eff3f0}button:focus-visible{outline:3px solid #df8725}button[aria-pressed=true]{background:var(--green);color:white}
+.bar{background:#fffffff5;box-shadow:0 3px 14px #1738300c,0 1px 3px #1738300a;border:1px solid #1837331a;display:flex;padding:5px;gap:3px;border-radius:17px}
+#options{position:absolute;right:30px;top:28px;padding:3px;border-radius:15px}
+#options button{padding:0 11px;min-height:37px;font-size:13px}
+#options button[aria-pressed=true]{color:#005f57;background:#e3f1eb}
+#tools{position:absolute;right:30px;bottom:26px;flex-direction:column;border-radius:15px;padding:4px;gap:0}
+#tools button{width:38px;min-height:38px;padding:0}
+#tools div{margin:2px 7px;height:1px;background:#dfe5e2}
+footer{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;display:flex;flex-direction:column;align-items:center;gap:12px}
+#hint{font-size:13px;white-space:nowrap;color:#536761;margin:0;text-shadow:0 0 4px white}
+.tag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;color:#153733;font-size:13px;font-weight:600;white-space:nowrap;filter:drop-shadow(0px 1px 3px #16333021)}
+.tag span{padding:7px 11px;border-radius:8px;background:#fffffff7;border:1px solid #16333020}
+.tag i{width:1.5px;height:var(--h);background:#fff;box-shadow:0 0 2px #16333088}
+.tag b{background:#02736a;border-radius:100%;border:2px solid white;width:10px;height:10px;margin-bottom:-5px}
+.tag:first-child span{background:var(--green);color:white}
+[hidden]{display:none!important}
+#fallback{position:fixed;z-index:2;inset:0;background:#f5f5ef;align-content:center;max-width:540px;margin:auto;padding:28px;line-height:1.6}
+@media(max-width:850px){header{left:18px;top:20px;gap:10px}header svg{width:34px;height:34px}#tools{bottom:105px;right:14px;flex-direction:row}#tools div{height:auto;width:1px;margin:7px 2px}#options{top:18px;right:16px}footer{bottom:14px}}
+@media(max-width:580px){header{right:10px;left:14px;top:18px;gap:8px}header svg{width:30px;height:30px}header p{font-size:12px;margin-top:4px}h1{font-size:clamp(15px,4.9vw,21px)}
+#options{right:auto;left:12px;bottom:118px;top:auto}#tools{right:12px;bottom:118px}#options button{min-height:40px}
+footer{gap:9px;width:100%}nav.bar{width:calc(100% - 22px);max-width:400px;gap:1px}
+nav button{font-size:12px;flex:1;padding:7px 0;flex-direction:column;gap:5px}
+.tag{font-size:11px}.tag span{padding:5px 7px}#hint{font-size:12px}}
+@media(max-height:550px){header{top:10px;left:14px}header svg{width:25px}h1{font-size:17px}header p{font-size:11px;margin-top:2px}#options{top:10px;bottom:auto;right:12px;left:auto}#hint{display:none}footer{bottom:8px}nav button{min-height:32px;font-size:12px;padding:0 10px}#tools{bottom:8px;right:10px;flex-direction:column}#tools div{display:none}.tag{font-size:11px}.tag span{padding:5px 7px}}
+body.eye header{background:#fffffff2;border-radius:14px;padding:12px 15px;margin:-8px 0 0 -8px}body.eye #hint{color:#183733;background:#fffffff2;border-radius:18px;padding:6px 10px;text-shadow:none}
+</style>
+<style>
+nav button{padding:0 12px}
+@media(max-width:1190px){nav button{flex-direction:column;gap:5px;font-size:12px;padding:5px 10px}#tools{bottom:125px}}
+@media(max-width:675px){
+nav.bar{width:calc(100vw - 24px);display:grid;grid-template-columns:repeat(4,1fr);max-width:440px;padding:5px}
+nav button{min-height:40px;padding:0;gap:4px;font-size:12px}nav button svg{height:16px;width:16px}
+
+#options,#tools{bottom:151px;top:auto}#options{left:14px;right:auto}
+}
+@media(max-height:550px){#tools{bottom:70px}nav.bar{display:flex;width:auto;max-width:98vw}nav button{min-height:29px;font-size:11px;padding:0 6px;flex-direction:row}nav button svg{display:none}#options{top:8px;right:10px;left:auto;bottom:auto}}
+</style>
+<style>
+@media(min-width:1191px){nav button{padding-inline:9px;gap:6px}}
+@media(min-width:676px) and (max-width:1190px){nav button{padding-inline:7px;font-size:11px}nav.bar{max-width:96vw}}
+@media(max-width:675px){nav.bar{grid-template-columns:repeat(5,minmax(0,1fr))}nav button{font-size:11px}#options button{padding:0 8px;font-size:12px;gap:5px}#options svg{width:16px}}
+@media(max-width:375px){nav button{font-size:10px}#options svg{display:none}}
+@media(max-height:550px){nav.bar{display:grid;grid-template-columns:repeat(5,1fr);width:min(92vw,720px)}#tools{bottom:90px}}
+</style>
+<style>
+#options #edit{background:var(--green);color:white}
+#options #edit:hover{background:#005149}
+#panel{--ctl:36px;--gap:7px;position:absolute;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:var(--gap);align-items:center;width:min(670px,96vw);padding:12px 14px;border-radius:19px;box-shadow:0 6px 24px #15373314}
+.row{display:flex;gap:var(--gap);align-items:center;min-width:0}
+#panel>.row:not(.settings){grid-column:1/-1}
+#panel .settings{display:contents}
+#panel button,#panel select{font:600 13px Arial,sans-serif;padding:0 11px;height:var(--ctl);min-height:var(--ctl);border-radius:9px;gap:6px}
+#panel button{background:#eff4f1}
+#panel button:disabled{opacity:.47;cursor:default}
+#panel button:enabled:hover{background:#ddebe4}
+#panel button svg{width:17px;height:17px}
+#panel #save{background:var(--green);color:white}
+#panel #save:enabled:hover{background:#005149}
+#panel #add{color:#005b53;background:#d9f0e8}
+#panel #add:enabled:hover{background:#bfe7dc}
+#panel #delete{color:#a4312a;background:#fff1ee}
+#panel #delete:enabled:hover{background:#ffded8}
+#panel select{min-width:0;flex:1;border:1px solid #bccfc8;color:var(--ink);background:white;cursor:pointer;text-overflow:ellipsis}
+#panel select:focus-visible,#panel input:focus-visible{outline:3px solid #df8725;outline-offset:1px}
+#pick{box-shadow:inset 3px 0 0 var(--green)}
+#editHint{grid-column:1/-1;font-size:13px;color:#43645a;margin:0;line-height:1.28}
+#sizes,#wallSizes,#turn{grid-column:1;grid-row:2;min-height:var(--ctl)}
+#restore{grid-column:2;grid-row:2}
+#model{grid-column:3;grid-row:2}
+#panel .ranges{gap:15px}
+.ranges label{display:grid;grid-template-columns:auto minmax(0,1fr) 34px;gap:6px;align-items:center;font:600 12px Arial,sans-serif;min-width:0;flex:1}
+.ranges input{min-width:0;accent-color:var(--green);width:100%;height:30px;cursor:pointer;margin:0;touch-action:pan-y}
+.ranges output{font-variant-numeric:tabular-nums;text-align:right;color:var(--green)}
+#turn span{font-size:12px;font-weight:600}
+#panel #undo,#panel #redo{padding:0;width:var(--ctl)}
+#redo svg{transform:scaleX(-1)}
+#panel #restore svg{display:none}
+#selection{pointer-events:none;position:absolute;left:0;top:0;transform-origin:50% 50%;outline:2px solid #fff;box-shadow:0 0 0 4px #006b63,0 1px 8px 4px #00383445,inset 0 0 0 1.5px #006b63;background:#05c5b42b;border-radius:3px}
+body.editing footer{display:none}
+body.editing #tools{right:14px;bottom:204px}
+body.editing #options{bottom:auto;left:auto;top:24px;right:18px}
+@media(max-width:725px){
+ #panel{--ctl:38px;--gap:6px;bottom:max(8px,env(safe-area-inset-bottom));padding:10px}
+ #panel button,#panel select{padding:0 8px;font-size:12px}
+ #panel .ranges{gap:10px}
+ .ranges label{gap:4px}
+ #editHint{font-size:12px}
+ body.editing header p,body.editing header svg{display:none}
+ body.editing header{top:15px;left:12px;right:115px;height:42px}
+ body.editing h1{font-size:17px}
+ body.editing #options{top:12px;right:10px}
+ body.editing #tools{bottom:auto;top:69px;right:10px}
+}
+@media(max-width:570px){
+ #panel{--ctl:39px;grid-template-columns:minmax(0,1fr) var(--ctl);padding:9px}
+ #panel #model{grid-column:2;grid-row:4;z-index:1;justify-self:end;min-width:86px;height:35px;min-height:35px}
+ #panel #editHint{grid-row:4;padding-right:92px}
+ #panel #restore,#panel #duplicate,#panel #delete{padding:0;width:var(--ctl)}
+ #panel #restore svg{display:block}
+ #panel #duplicate span,#panel #delete span,#panel #restore span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #turn button{flex:1}
+ #panel .ranges{gap:15px}
+ .ranges label{grid-template-columns:minmax(0,1fr) auto;gap:0;grid-template-rows:15px 24px}
+ .ranges input{grid-row:2;grid-column:1/-1;height:24px}
+ .ranges output{grid-row:1;grid-column:2}
+}
+@media(max-width:410px){
+ #tools button{width:31px}#options button{padding-inline:6px}
+ #panel{--gap:5px}
+ #panel #add svg{display:none}
+}
+@media(max-width:355px){
+ #panel{--ctl:35px;--gap:4px;padding:8px 6px}
+ #panel button,#panel select{padding-inline:5px}
+ #panel #turn span{display:none}
+}
+@media(max-height:550px){
+ body.editing header{display:none}
+ body.editing #options{top:5px;right:8px}
+ body.editing #tools{top:5px;left:8px;right:auto;bottom:auto;flex-direction:row}
+ #panel{--ctl:31px;--gap:4px;padding:6px 9px;bottom:4px;border-radius:14px}
+ #panel #editHint{display:none}
+ #panel button,#panel select{font-size:12px}
+}
+@media(max-height:550px) and (max-width:570px){
+ #panel{grid-template-columns:minmax(0,1fr) var(--ctl) auto}
+ #panel #model{grid-row:2;grid-column:3;height:31px;min-height:31px;min-width:0}
+ #panel #turn span{display:none}
+ #panel button{padding-inline:4px}
+}
+</style>
+</head>
+<body>
+<svg style="display:none" aria-hidden="true"><defs>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 10 5.5v9L12 22 2 16.5v-9L12 2ZM2 7.5 12 13l10-5.5M12 13v9"/></symbol>
+</defs></svg>
+<div id="stage" aria-label="Interactive model of the lounge" role="img"></div><div id="selection" hidden></div><div id="tags" aria-hidden="true"></div>
+<header><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8.5 16 2l13 6.5v15L16 30 3 23.5zM3 23.5 16 17V2m0 15 13 6.5M3 8.5 16 15l13-6.5M10 27V12M22 27V12"/></svg><div><h1>Global Communication Lounge</h1><p>Approximate layout based on four photos and a sketch</p></div></header>
+<div id="options" class="bar"><button id="labels" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 22c-3-3-8-8-8-13a8 8 0 0 1 16 0c0 5-5 10-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>Labels</button><button id="edit" aria-pressed="false">Edit layout</button></div>
+<aside class="bar" id="panel" aria-label="Layout editor" hidden>
+ <div class="row">
+  <select id="pick" aria-label="Selected wall or object"></select>
+  <button id="undo" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24"><path d="M4 5v7h7M4 12l5-5a7 7 0 1 1 1 11"/></svg></button>
+  <button id="redo" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24"><path d="M4 5v7h7M4 12l5-5a7 7 0 1 1 1 11"/></svg></button>
+  <button id="save" title="Download a standalone editable copy of the tour">Save HTML</button>
+ </div>
+ <div class="row settings">
+  <div class="row ranges" id="sizes">
+   <label>Width <input type="range" id="span" min="25" max="200" aria-label="Width relative to original"><output for="span" id="spanPct"></output></label>
+   <label>Depth <input type="range" id="depth" min="25" max="250" aria-label="Depth relative to original"><output for="depth" id="depthPct"></output></label>
+  </div>
+  <div class="row ranges" id="wallSizes" hidden>
+   <label>Length <input type="range" id="length" min="65" max="170" value="100" aria-label="Wall length relative to original"><output for="length" id="lengthPct">100%</output></label>
+   <label>Height <input type="range" id="wallHeight" min="75" max="150" value="100" aria-label="Wall height relative to original"><output for="wallHeight" id="wallHeightPct">100%</output></label>
+  </div>
+  <div class="row" id="turn"><span>Rotate</span><button id="ccw" aria-label="Rotate left by 15 degrees">↶ 15°</button><button id="cw" aria-label="Rotate right by 15 degrees">↷ 15°</button></div>
+  <button id="restore" title="Restore the selected item to its original position and size"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg><span>Reset item</span></button>
+  <button id="model" title="Download the 3D model for other design software">Export GLB</button>
+ </div>
+ <div class="row" id="furnitureTools">
+  <select id="catalog" aria-label="Furniture type"></select>
+  <button id="add"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg>Add furniture</button>
+  <button id="duplicate" title="Duplicate"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg><span>Duplicate</span></button>
+  <button id="delete" title="Delete"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg><span>Delete</span></button>
+ </div>
+ <p id="editHint" aria-live="polite"></p>
+</aside>
+<script id="layout-data" type="application/json">{}</script>
+<div class="bar" id="tools">
+<button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/></svg></button><div></div>
+<button id="plus" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button>
+<button id="minus" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+</div>
+<footer><p id="hint" aria-live="polite"></p><nav class="bar" aria-label="Choose a viewpoint">
+<button aria-pressed="false"><svg><use href="#cube"/></svg>Overview</button>
+<button aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M10 21H3V3h18v18h-7M3 13h6V3m5 9h7"/></svg>Floor plan</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V3h14v18M12 3v18M9 11v2m6-2v2"/></svg>Entrance</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 12q10-15 20 0-10 15-20 0Z"/><circle cx="12" cy="12" r="3.5"/></svg>Lounge</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM3 10h18M10 3v7m4 0v11"/></svg>Tatami</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M10 13 19 3a1.6 1.6 0 0 1 2 2L13 16ZM10 13q-4-1-5 4l-2 3q10 1 10-4"/></svg>Calligraphy</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>Office</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 13h20l-1.6 4.5a3 3 0 0 1-2.8 2H6.4a3 3 0 0 1-2.8-2ZM6 13V6a3 3 0 0 1 6 0v1m-2 0h4M12 10v.5"/></svg>Sink</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3ZM3 13h18M9 4v16m6-16v16"/></svg>Windows</button>
+<button aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 20V4h20v16M6 20V8h12v12M3 17h18M9 9v7m4-5v5m3-6v6"/></svg>Shelves</button>
+</nav></footer>
+<section id="fallback" hidden><h1>Global Communication Lounge</h1><p>From the glass entrance, the tatami platform sits near the windows opposite you. Group tables are to your right. The display and world map are on the far right wall, with bookshelves along the entrance side.</p><p>Open this file in a browser with WebGL 2 enabled to explore the estimated layout in 3D.</p></section>
+<noscript><style>#fallback{display:block!important}</style></noscript>
+<!--bundle-->
+</body></html>

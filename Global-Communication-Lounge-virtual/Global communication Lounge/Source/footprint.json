@@ -1,0 +1,14 @@
+{
+  "westX": -5.6, "eastX": 6.2, "depth": 7.2, "height": 2.85,
+  "windowStart": -5.14, "entranceX": -2.445, "glassWidth": 5.4, "doorWidth": 1.8,
+  "returnDepth": 0.18, "returnStart": 2.01, "nibProjection": 0.21, "nibSpan": 0.545,
+  "washZ": 2.565, "washWidth": 0.96, "washDepth": 0.55,
+  "screenZ": 1.94, "screenWidth": 1.63, "screenStart": -5.55, "extinguisherZ": 3.374,
+  "rackX": -3.79, "rackZ": 2.34, "shelfX": -3.146, "shelfZ": 1.274, "shelfWidth": 0.84,
+  "sideX": -4.27, "sideWidth": 2.18, "activityX": 0.47, "groupX": 3.65,
+  "bookcaseX": 3.055,
+  "windowColumn": {"depth": 0.30, "embed": 0.01},
+  "windowView": [0.25,2.32,1.53,0,-0.06,1.31],
+  "entranceView": [2.18,-1.33,1.56,2.91159,-0.08,1.17],
+  "tatamiEye": [-2.81,1.595,-3.25], "tatamiTurn": 0.167, "tatamiPitch": -0.21, "tatamiLens": 1.4
+}

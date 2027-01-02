@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Global Communication Lounge · Virtual Tour</title>
+<style>
+*{box-sizing:border-box}
+body{--green:#006b63;--ink:#183733;margin:0;background:#102220;color:#eaf4f2;font:15px Arial,Helvetica,sans-serif;overflow:hidden;height:100vh}
+#stage{position:absolute;inset:0;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#1a3c37 0,#0b1917 100%)}
+.viewport-frame{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;perspective:1000px}
+.view-img{max-width:96vw;max-height:85vh;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.1);transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),opacity 0.3s ease;user-select:none;object-fit:contain}
+header{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:14px;pointer-events:none;z-index:10}
+h1{font-size:clamp(18px,2.2vw,28px);margin:0;letter-spacing:-.03em;color:#ffffff;text-shadow:0 2px 8px rgba(0,0,0,0.5)}
+p{margin:4px 0 0;font-size:13px;color:#92b6b0;text-shadow:0 1px 4px rgba(0,0,0,0.5)}
+header svg{height:40px;width:40px;color:var(--green);fill:none;stroke:currentColor;stroke-width:1.6;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.4))}
+footer{position:absolute;left:50%;transform:translateX(-50%);bottom:24px;display:flex;flex-direction:column;align-items:center;gap:10px;z-index:10;width:max-content;max-width:96vw}
+.bar{background:rgba(20,43,40,0.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.12);box-shadow:0 8px 32px rgba(0,0,0,0.4);display:flex;padding:5px;gap:4px;border-radius:18px}
+nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:0;background:transparent;border-radius:12px;font:600 13px Arial,sans-serif;color:#c0ded8;cursor:pointer;white-space:nowrap;transition:all 0.2s ease}
+nav button:hover{background:rgba(255,255,255,0.08);color:#fff}
+nav button[aria-pressed=true]{background:var(--green);color:#fff;box-shadow:0 2px 10px rgba(0,107,99,0.4)}
+#tools{position:absolute;right:28px;bottom:24px;flex-direction:column;border-radius:16px;padding:5px;z-index:10}
+#tools button{width:40px;height:40px;min-height:40px;padding:0;border:0;background:transparent;color:#c0ded8;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#tools button:hover{background:rgba(255,255,255,0.1);color:#fff}
+#tools div{margin:3px 8px;height:1px;background:rgba(255,255,255,0.1)}
+#info-box{position:absolute;top:80px;left:28px;max-width:340px;padding:14px 18px;background:rgba(15,32,30,0.88);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1);border-radius:14px;color:#d0e6e2;font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,0.4);z-index:9}
+#info-box h3{margin:0 0 6px 0;font-size:15px;color:#fff}
+@media(max-width:768px){
+  header{left:16px;top:16px}
+  #info-box{top:72px;left:16px;max-width:calc(100vw - 32px)}
+  footer{bottom:14px}
+  nav button{padding:0 10px;font-size:12px;min-height:36px}
+  #tools{right:16px;bottom:75px;flex-direction:row}
+  #tools div{width:1px;height:auto;margin:8px 3px}
+}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8.5 16 2l13 6.5v15L16 30 3 23.5zM3 23.5 16 17V2m0 15 13 6.5M3 8.5 16 15l13-6.5M10 27V12M22 27V12"/></svg>
+  <div>
+    <h1>Global Communication Lounge</h1>
+    <p>Interactive Virtual Tour from Camera Photos</p>
+  </div>
+</header>
+
+<div id="stage">
+  <div class="viewport-frame" id="frame">
+    <img id="main-view" class="view-img" src="" alt="Virtual View">
+  </div>
+</div>
+
+<div id="info-box">
+  <h3 id="view-title">Loading...</h3>
+  <div id="view-desc">Select a viewpoint below to explore.</div>
+</div>
+
+<div class="bar" id="tools">
+  <button id="btn-zoom-in" title="Zoom In"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+  <div></div>
+  <button id="btn-zoom-out" title="Zoom Out"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/></svg></button>
+  <div></div>
+  <button id="btn-reset" title="Reset View"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></button>
+</div>
+
+<footer>
+  <nav class="bar" id="nav-bar">
+    <!-- Dynamic Viewpoint Buttons -->
+  </nav>
+</footer>
+
+<script id="views-data" type="application/json">[
+  {
+    "name": "Entrance",
+    "description": "Automatic glass sliding doors with typographic map decal, umbrella stand, bulletin stand, and periodical rack.",
+    "src": "data:image/jpeg;base64,Read image file [image/jpeg]\n[Image: original 4080x3072, displayed at 1999x1505. Multiply coordinates by 2.04 to map to original image.]"
+  },
+  {
+    "name": "Main Lounge",
+    "description": "Overview of group tables, seating, world wall map, TV display, display cases, and tatami platform.",
+    "src": "data:image/jpeg;base64,Read image file [image/jpeg]\n[Image: original 4080x3072, displayed at 1999x1505. Multiply coordinates by 2.04 to map to original image.]"
+  },
+  {
+    "name": "Tatami & Event",
+    "description": "Tatami seating area facing the windows, group gathering with students and lounge amenities.",
+    "src": "data:image/jpeg;base64,Read image file [image/jpeg]\n[Image: original 4080x3072, displayed at 1999x1505. Multiply coordinates by 2.04 to map to original image.]"
+  },
+  {
+    "name": "Calligraphy Station",
+    "description": "Cultural activity area setup for Kakizome Japanese calligraphy practice with ink, brushes, and paper.",
+    "src": "data:image/jpeg;base64,Read image file [image/jpeg]"
+  }
+]</script>
+<script>
+(() => {
+  const views = JSON.parse(document.getElementById('views-data').textContent);
+  const mainImg = document.getElementById('main-view');
+  const viewTitle = document.getElementById('view-title');
+  const viewDesc = document.getElementById('view-desc');
+  const navBar = document.getElementById('nav-bar');
+  const frame = document.getElementById('frame');
+
+  let currentScale = 1;
+  let isDragging = false;
+  let startX = 0, startY = 0;
+  let translateX = 0, translateY = 0;
+
+  function updateTransform() {
+    mainImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(${currentScale})`;
+  }
+
+  function setView(index) {
+    const v = views[index];
+    if (!v) return;
+
+    currentScale = 1;
+    translateX = 0;
+    translateY = 0;
+    mainImg.style.opacity = '0.3';
+    
+    setTimeout(() => {
+      mainImg.src = v.src;
+      mainImg.alt = v.name;
+      viewTitle.textContent = v.name;
+      viewDesc.textContent = v.description || '';
+      mainImg.style.opacity = '1';
+      updateTransform();
+    }, 120);
+
+    Array.from(navBar.children).forEach((btn, i) => {
+      btn.setAttribute('aria-pressed', i === index ? 'true' : 'false');
+    });
+  }
+
+  views.forEach((v, i) => {
+    const btn = document.createElement('button');
+    btn.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
+    btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg> ${v.name}`;
+    btn.onclick = () => setView(i);
+    navBar.appendChild(btn);
+  });
+
+  document.getElementById('btn-zoom-in').onclick = () => {
+    currentScale = Math.min(currentScale + 0.25, 3);
+    updateTransform();
+  };
+  document.getElementById('btn-zoom-out').onclick = () => {
+    currentScale = Math.max(currentScale - 0.25, 0.75);
+    updateTransform();
+  };
+  document.getElementById('btn-reset').onclick = () => {
+    currentScale = 1;
+    translateX = 0;
+    translateY = 0;
+    updateTransform();
+  };
+
+  frame.addEventListener('pointerdown', (e) => {
+    if (currentScale <= 1) return;
+    isDragging = true;
+    startX = e.clientX - translateX;
+    startY = e.clientY - translateY;
+    frame.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    translateX = e.clientX - startX;
+    translateY = e.clientY - startY;
+    updateTransform();
+  });
+
+  window.addEventListener('pointerup', () => {
+    isDragging = false;
+    frame.style.cursor = 'default';
+  });
+
+  if (views.length > 0) setView(0);
+})();
+</script>
+</body>
+</html>

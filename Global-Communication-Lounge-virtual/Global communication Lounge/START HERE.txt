@@ -1,0 +1,25 @@
+GLOBAL COMMUNICATION LOUNGE
+3D tour and editable room layout
+
+Getting started
+1. Extract the ZIP on your computer.
+2. Open lounge.html in Chrome to visit the lounge, or lounge-editor.html to edit the floor plan.
+3. Choose Save HTML to keep an edited copy. Open that downloaded copy for future changes.
+
+Both HTML files run offline and contain their own 3D data, textures and controls.
+Use a browser with WebGL 2 enabled. No installation is needed to view or edit the layout.
+
+Sharing with Google Drive
+Upload the extracted folder to Drive to share all the project files, or upload just the ZIP to share a single download.
+For public link access, choose Share, then General access, Anyone with the link, Viewer, and Copy link.
+Visitors should download the HTML and open it in a browser. Drive preview does not run the interactive 3D tour.
+For a smaller download, share lounge.html on its own.
+
+Project contents
+- README.md gives editing instructions, keyboard controls and model assumptions.
+- Models contains the editable Blender scene, full GLB and open-top GLB.
+- Views contains ten current viewpoints, the floor plan and editor previews.
+- Source contains the source code, model settings, dependency list, build scripts and tests.
+- Archive contains the earlier Arabic study. It predates the final wall changes. Use the current floor plan in Views for the latest layout.
+
+Room dimensions are approximate. The original photographs and people are excluded.
